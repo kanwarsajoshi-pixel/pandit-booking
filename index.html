@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>श्री सीताराम ज्योतिष परामर्श केंद्र - पंडित बुकिंग ऐप</title>
   <meta name="theme-color" content="#D95D00" />
+  <link rel="manifest" href="manifest.json" />
+
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -971,6 +974,10 @@
       document.getElementById('modal-copy-btn').addEventListener('click', () => { if (latestConfirmedBooking) copyBookingMsg(latestConfirmedBooking.id); });
       updatePriceSummary(); renderSamagriChecklist(); renderPanchang(); renderBhaktiContent(); updateAuthUI();
     };
+    if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
   </script>
 </body>
 </html>

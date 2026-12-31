@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्री सीताराम ज्योतिष परामर्श केंद्र - पंडित बुकिंग ऐप</title>
+  <meta name="theme-color" content="#D95D00" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: { DEFAULT: '#D95D00', dark: '#B84700', deep: '#E65100', light: '#FFF0E0' },
+            gold: { DEFAULT: '#D4AF37', light: '#F7E7B4' },
+            cream: { DEFAULT: '#FFFDF5', card: '#FFFFFF' },
+            charcoal: '#2D1E14',
+          },
+          fontFamily: { sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #FFFDF5; color: #2D1E14; font-family: "Noto Sans Devanagari", "Inter", sans-serif; -webkit-tap-highlight-color: transparent; }
+    .header-pattern {
+      background-color: #D95D00;
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.16) 0%, transparent 40%),
+        linear-gradient(135deg, #E65100 0%, #D95D00 50%, #B84700 100%);
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .radio-card input:checked + .radio-body { border-color: #D95D00; background-color: #FFF4E8; box-shadow: 0 0 0 1px #D95D00; }
+    @keyframes slideUpFade { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .toast-animate { animation: slideUpFade 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-charcoal">
+  <div class="w-full max-w-2xl mx-auto min-h-screen flex flex-col bg-cream shadow-xl sm:my-4 sm:rounded-3xl overflow-hidden border border-gold/25">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-br from-saffron-deep via-saffron to-saffron-dark text-white px-4 sm:px-5 pt-4 pb-3.5 header-pattern shadow-md">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-gold/60 flex items-center justify-center shrink-0 shadow-md">
+            <span class="text-xl sm:text-2xl font-bold text-gold-light leading-none" aria-hidden="true">ॐ</span>
+          </div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold/25 border border-gold/50 text-gold-light text-[10px] font-medium mb-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              ऑनलाइन लाइव बुकिंग सेवा
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold leading-snug tracking-tight truncate">श्री सीताराम ज्योतिष परामर्श केंद्र</h1>
+            <p class="text-[11px] text-orange-50/95 font-medium truncate">बालेसर सत्ता, जोधपुर • पूजा, संस्कार व ज्योतिष</p>
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-col items-end gap-1">
+          <button id="auth-header-btn" type="button" onclick="openAccountModal()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-gold/50 text-white text-[11px] sm:text-xs font-bold backdrop-blur-sm transition flex items-center gap-1.5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span id="auth-btn-label">खाता / पासवर्ड</span>
+          </button>
+          <span id="sync-status-text" class="text-[10px] text-orange-100/90 font-medium">डेमो मोड (लोकल)</span>
+        </div>
+      </div>
+
+      <!-- 5 Tabs -->
+      <nav class="mt-3 grid grid-cols-5 gap-1 bg-black/15 p-1 rounded-2xl backdrop-blur-sm" role="tablist">
+        <button id="tab-book" type="button" role="tab" onclick="switchTab('book')" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all bg-white text-saffron shadow-sm"><span>पूजा बुक</span></button>
+        <button id="tab-panchang" type="button" role="tab" onclick="switchTab('panchang')" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all text-orange-50 hover:bg-white/10"><span>पंचांग</span></button>
+        <button id="tab-bhakti" type="button" role="tab" onclick="switchTab('bhakti')" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all text-orange-50 hover:bg-white/10"><span>आरती/मंत्र</span></button>
+        <button id="tab-samagri" type="button" role="tab" onclick="switchTab('samagri')" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all text-orange-50 hover:bg-white/10"><span>सामग्री</span></button>
+        <button id="tab-admin" type="button" role="tab" onclick="switchTab('admin')" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all text-orange-50 hover:bg-white/10">
+          <span class="truncate">बुकिंग</span>
+          <span id="booking-count-badge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-gold text-charcoal font-extrabold shrink-0">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 sm:p-5 space-y-6">
+
+      <!-- TAB 1: पूजा बुक -->
+      <section id="view-book" class="space-y-6">
+        <div>
+          <div class="mb-3 px-1">
+            <h2 class="text-lg font-extrabold text-charcoal flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-saffron inline-block"></span>पूजा, हिंदू संस्कार व ज्योतिष सेवाएं</h2>
+            <p class="text-xs text-stone-600 mt-0.5 ml-3.5">कैटेगरी चुनें, दक्षिणा देखें और बुकिंग हेतु "चुनें" दबाएं</p>
+          </div>
+          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 px-1">
+            <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-saffron text-white border-saffron shadow-sm">सभी सेवाएं (27)</button>
+            <button type="button" onclick="setCategoryFilter('pooja')" data-cat="pooja" class="cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light">पूजा व हवन (15)</button>
+            <button type="button" onclick="setCategoryFilter('sanskar')" data-cat="sanskar" class="cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light">हिंदू संस्कार (7)</button>
+            <button type="button" onclick="setCategoryFilter('consultation')" data-cat="consultation" class="cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light">ज्योतिष परामर्श (5)</button>
+          </div>
+          <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2"></div>
+        </div>
+
+        <div id="booking-form-section" class="bg-white rounded-3xl border border-gold/40 shadow-sm overflow-hidden scroll-mt-28">
+          <div class="bg-gradient-to-r from-saffron-light to-amber-50 px-5 py-4 border-b border-gold/30 flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-saffron-dark">पूजा एवं परामर्श बुकिंग फॉर्म</h2>
+              <p class="text-xs text-stone-600 mt-0.5">बुकिंग सीधे केंद्र के डैशबोर्ड पर सुरक्षित होगी</p>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-white border border-gold/50 flex items-center justify-center text-saffron shrink-0 font-bold">ॐ</div>
+          </div>
+          <form id="pooja-booking-form" class="p-5 space-y-4" novalidate>
+            <div>
+              <label for="pooja-select" class="block text-sm font-bold text-charcoal mb-1.5">चुनी गई पूजा / परामर्श <span class="text-saffron">*</span></label>
+              <select id="pooja-select" required class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-charcoal font-bold text-sm"></select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label for="booking-date" class="block text-sm font-bold text-charcoal mb-1.5">तारीख <span class="text-saffron">*</span></label><input type="date" id="booking-date" required class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-charcoal text-sm font-medium" /></div>
+              <div>
+                <label for="booking-time" class="block text-sm font-bold text-charcoal mb-1.5">शुभ समय स्लॉट <span class="text-saffron">*</span></label>
+                <select id="booking-time" required class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-charcoal text-sm font-medium">
+                  <option value="सुबह 7-10 बजे">सुबह 7-10 बजे</option>
+                  <option value="सुबह 10-1 बजे">सुबह 10-1 बजे</option>
+                  <option value="दोपहर 2-5 बजे">दोपहर 2-5 बजे</option>
+                  <option value="शाम 5-8 बजे">शाम 5-8 बजे</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="samagri-options-wrapper">
+              <div class="flex items-center justify-between mb-2">
+                <span class="block text-sm font-bold text-charcoal">पूजा सामग्री विकल्प <span class="text-saffron">*</span></span>
+                <button type="button" onclick="viewSamagriForCurrent()" class="text-xs font-bold text-saffron hover:underline">सामग्री लिस्ट देखें →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="radio-card cursor-pointer block"><input type="radio" name="samagri" value="self" class="sr-only" checked /><div class="radio-body p-3.5 rounded-xl border border-stone-300 bg-white transition"><div><div class="text-sm font-bold text-charcoal">पूजा सामग्री खुद लाएंगे</div><div class="text-xs text-emerald-700 font-semibold mt-0.5">₹0 अतिरिक्त</div></div></div></label>
+                <label class="radio-card cursor-pointer block"><input type="radio" name="samagri" value="pandit" class="sr-only" /><div class="radio-body p-3.5 rounded-xl border border-stone-300 bg-white transition"><div><div class="text-sm font-bold text-charcoal">पंडित जी संपूर्ण सामग्री साथ लाएं</div><div class="text-xs text-saffron-dark font-semibold mt-0.5">+₹501 अतिरिक्त</div></div></div></label>
+              </div>
+            </div>
+
+            <div id="consultation-samagri-note" class="hidden rounded-xl bg-amber-50 border border-gold/50 px-3.5 py-2.5 text-xs text-charcoal font-medium">
+              <strong class="text-saffron-dark">नोट:</strong> ज्योतिष परामर्श सेवा में पूजा सामग्री की आवश्यकता नहीं है (₹0)।
+            </div>
+
+            <div id="written-nivaran-wrapper" class="hidden rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="written-nivaran-chk" class="mt-0.5 w-4 h-4 accent-emerald-700" />
+                <div><div class="text-sm font-bold text-emerald-950">पंडित जी से लिखित निवारण / उपाय मंगवाएं (+₹500)</div><div class="text-[11px] text-emerald-800 mt-0.5">पंडित जी लिखित निवारण व उपाय सीधे इसी ऐप पर वापस भेजेंगे।</div></div>
+              </label>
+            </div>
+
+            <div id="consult-extra-fields" class="hidden space-y-3 rounded-2xl bg-amber-50/60 border border-gold/40 p-3.5">
+              <div id="fields-single-birth" class="hidden space-y-2">
+                <div class="text-xs font-extrabold text-saffron-dark">जन्म विवरण</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="date" id="birth-date" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="time" id="birth-time" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="text" id="birth-place" placeholder="जन्म स्थान" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                </div>
+              </div>
+              <div id="fields-kundli-milan" class="hidden space-y-2">
+                <div class="text-xs font-extrabold text-saffron-dark">वर एवं वधु का जन्म विवरण</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="date" id="groom-birth-date" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="time" id="groom-birth-time" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="text" id="groom-birth-place" placeholder="वर का जन्म स्थान" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="date" id="bride-birth-date" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="time" id="bride-birth-time" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  <input type="text" id="bride-birth-place" placeholder="वधु का जन्म स्थान" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                </div>
+              </div>
+              <div id="fields-vivah-muhurat" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="text" id="groom-birth-name" placeholder="वर का जन्म नाम" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                <input type="text" id="bride-birth-name" placeholder="वधु का जन्म नाम" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label for="customer-name" class="block text-sm font-bold text-charcoal mb-1.5">ग्राहक का नाम <span class="text-saffron">*</span></label><input type="text" id="customer-name" required placeholder="पूरा नाम दर्ज करें" class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+              <div><label for="customer-phone" class="block text-sm font-bold text-charcoal mb-1.5">मोबाइल नंबर <span class="text-saffron">*</span></label><input type="tel" id="customer-phone" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+            </div>
+            <div><label for="customer-address" class="block text-sm font-bold text-charcoal mb-1.5">पूरा पता / ग्राम / शहर <span class="text-saffron">*</span></label><textarea id="customer-address" rows="2" required placeholder="मकान नं., गली/मोहल्ला, ग्राम या शहर का नाम लिखें" class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-sm resize-none"></textarea></div>
+
+            <div>
+              <span class="block text-sm font-bold text-charcoal mb-2">भुगतान विकल्प (0% शुल्क सीधा UPI) <span class="text-saffron">*</span></span>
+              <div class="space-y-2">
+                <label class="radio-card cursor-pointer block"><input type="radio" name="paymentMode" value="token" class="sr-only" checked /><div class="radio-body p-3 rounded-xl border border-stone-300 bg-white flex items-center justify-between"><span class="text-sm font-bold">ऑनलाइन टोकन राशि (₹501)</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">लोकप्रिय</span></div></label>
+                <label class="radio-card cursor-pointer block"><input type="radio" name="paymentMode" value="full" class="sr-only" /><div class="radio-body p-3 rounded-xl border border-stone-300 bg-white flex items-center justify-between"><span class="text-sm font-bold">पूरी दक्षिणा UPI से भुगतान करें</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">सुरक्षित</span></div></label>
+                <label class="radio-card cursor-pointer block"><input type="radio" name="paymentMode" value="cash" class="sr-only" /><div class="radio-body p-3 rounded-xl border border-stone-300 bg-white flex items-center justify-between"><span class="text-sm font-bold">पूजा के बाद नकद / UPI</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-semibold">ऑफलाइन</span></div></label>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-gold/60 p-4 space-y-1.5">
+              <div class="flex justify-between text-xs text-stone-700"><span id="summary-pooja-name" class="font-semibold">चयनित सेवा</span><span id="summary-base-price" class="font-bold">₹11,000</span></div>
+              <div class="flex justify-between text-xs text-stone-700"><span id="summary-extra-label">पूजा सामग्री शुल्क</span><span id="summary-samagri-price" class="font-bold text-emerald-700">₹0</span></div>
+              <div class="h-px bg-gold/40 my-1"></div>
+              <div class="flex justify-between text-sm"><span class="font-bold">कुल दक्षिणा</span><span id="summary-total-price" class="font-extrabold">₹11,000</span></div>
+              <div class="flex justify-between bg-white/80 rounded-xl px-3 py-2 border border-saffron/20 mt-1"><span class="text-xs font-extrabold text-saffron-dark">अभी देय राशि</span><span id="summary-payable-now" class="text-lg font-extrabold text-saffron-dark">₹501</span></div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-base shadow-md"><span id="form-submit-label">आगे बढ़ें व पेमेंट करें (₹501)</span></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: पंचांग -->
+      <section id="view-panchang" class="hidden space-y-4">
+        <div class="px-1">
+          <h2 class="text-lg font-extrabold text-charcoal flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-saffron inline-block"></span>आज का पंचांग एवं चौघड़िया</h2>
+          <p id="panchang-location-subtitle" class="text-xs text-stone-600 mt-0.5 ml-3.5">जोधपुर / बालेसर सत्ता (26.24° N, 73.02° E • IST)</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-gold/40 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="bg-cream rounded-2xl p-3.5 border border-gold/40 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="panchang-city-select" class="text-xs font-extrabold text-saffron-dark">📍 अपना शहर / लोकेशन चुनें</label>
+              <button type="button" onclick="detectUserGPSLocation()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">मेरी लाइव लोकेशन (GPS)</button>
+            </div>
+            <select id="panchang-city-select" onchange="renderPanchang()" class="w-full px-3 py-2.5 rounded-xl border border-gold/50 bg-white text-xs sm:text-sm font-bold text-charcoal">
+              <option value="jodhpur">जोधपुर / बालेसर सत्ता (राजस्थान)</option>
+              <option value="jaipur">जयपुर (राजस्थान)</option>
+              <option value="udaipur">उदयपुर (राजस्थान)</option>
+              <option value="bikaner">बीकानेर (राजस्थान)</option>
+              <option value="ajmer">अजमेर (राजस्थान)</option>
+              <option value="kota">कोटा (राजस्थान)</option>
+              <option value="jaisalmer">जैसलमेर (राजस्थान)</option>
+              <option value="delhi">नई दिल्ली</option>
+              <option value="mumbai">मुंबई</option>
+              <option value="ahmedabad">अहमदाबाद</option>
+              <option value="varanasi">वाराणसी</option>
+              <option value="ujjain">उज्जैन</option>
+              <option value="gps">📍 लाइव GPS लोकेशन</option>
+            </select>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-gold/40 rounded-2xl p-3.5">
+            <div><div class="text-[11px] font-bold text-stone-500">तारीख चुनें</div><div id="panchang-display-date" class="text-sm sm:text-base font-extrabold text-saffron-dark">-</div></div>
+            <input type="date" id="panchang-date-input" onchange="renderPanchang()" class="px-3 py-2 rounded-xl border border-gold/50 bg-white text-xs sm:text-sm font-bold" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
+            <div class="bg-cream rounded-2xl p-3 border border-gold/30"><div class="text-[11px] text-stone-500 font-semibold">वार</div><div id="panchang-vara" class="text-sm font-extrabold mt-0.5">-</div></div>
+            <div class="bg-cream rounded-2xl p-3 border border-gold/30"><div class="text-[11px] text-stone-500 font-semibold">पक्ष व तिथि</div><div id="panchang-tithi" class="text-xs sm:text-sm font-extrabold text-saffron-dark mt-0.5">-</div></div>
+            <div class="bg-cream rounded-2xl p-3 border border-gold/30"><div class="text-[11px] text-stone-500 font-semibold">नक्षत्र</div><div id="panchang-nakshatra" class="text-xs sm:text-sm font-extrabold mt-0.5">-</div></div>
+            <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-200"><div class="text-[11px] text-emerald-700 font-semibold">अभिजीत मुहूर्त</div><div id="panchang-abhijit" class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5">-</div></div>
+            <div class="bg-red-50 rounded-2xl p-3 border border-red-200"><div class="text-[11px] text-red-700 font-semibold">राहुकाल</div><div id="panchang-rahu" class="text-xs sm:text-sm font-extrabold text-red-900 mt-0.5">-</div></div>
+            <div class="bg-amber-50 rounded-2xl p-3 border border-gold/40"><div class="text-[11px] text-stone-600 font-semibold">सूर्योदय / सूर्यास्त</div><div id="panchang-sun" class="text-xs sm:text-sm font-extrabold mt-0.5">-</div></div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold text-saffron-dark flex items-center justify-between"><span>दिन का चौघड़िया</span><span id="panchang-city-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">सटीक जोधपुर समय</span></h3>
+            <div id="choghadiya-day-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-gold/25">
+            <h3 class="text-sm font-extrabold text-slate-800">रात का चौघड़िया</h3>
+            <div id="choghadiya-night-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+          <div class="pt-2">
+            <a id="drik-panchang-link" href="https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1268865" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm hover:shadow-md transition flex items-center justify-center gap-2">
+              <span>पूरा विस्तृत पंचांग देखें — Drik Panchang (जोधपुर) ↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: आरती/मंत्र -->
+      <section id="view-bhakti" class="hidden space-y-4">
+        <div class="px-1">
+          <h2 class="text-lg font-extrabold text-charcoal flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-saffron inline-block"></span>संपूर्ण आरती एवं दैनिक मंत्र संग्रह</h2>
+          <p class="text-xs text-stone-600 mt-0.5 ml-3.5">सभी 9 संपूर्ण आरतियाँ व 10 दैनिक श्लोक-मंत्र</p>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-1">
+          <button type="button" onclick="setBhaktiCategory('aarti')" data-bhakti="aarti" class="bhakti-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition bg-saffron text-white border-saffron shadow-sm">आरती संग्रह (9)</button>
+          <button type="button" onclick="setBhaktiCategory('mantra')" data-bhakti="mantra" class="bhakti-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light">दैनिक श्लोक व मंत्र (10)</button>
+        </div>
+        <div id="bhakti-content-list" class="space-y-3.5"></div>
+      </section>
+
+      <!-- TAB 4: सामग्री -->
+      <section id="view-samagri" class="hidden space-y-4">
+        <div class="px-1">
+          <h2 class="text-lg font-extrabold text-charcoal flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-saffron inline-block"></span>मारवाड़ (जोधपुर) विशेष पूजा सामग्री चेकलिस्ट</h2>
+          <p class="text-xs text-stone-600 mt-0.5 ml-3.5">जो सामग्री घर में उपलब्ध है उसे टिक करें, या पूरी सामग्री पंडित जी से मंगवाएं</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-gold/40 shadow-sm p-4 sm:p-5 space-y-4">
+          <div>
+            <label for="samagri-pooja-select" class="block text-sm font-bold text-charcoal mb-1.5">पूजा / संस्कार का चयन करें</label>
+            <select id="samagri-pooja-select" onchange="renderSamagriChecklist()" class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-cream/60 text-charcoal font-bold text-sm"></select>
+          </div>
+          <div class="flex items-center justify-between text-xs bg-amber-50 border border-gold/40 rounded-xl px-3.5 py-2.5">
+            <span class="font-bold text-charcoal">चेकलिस्ट स्थिति</span>
+            <span id="samagri-progress-text" class="font-extrabold text-saffron-dark">0 / 0 घर में उपलब्ध</span>
+          </div>
+          <div id="samagri-checklist-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <button type="button" onclick="copyRemainingSamagri()" class="py-3 px-4 rounded-xl bg-saffron-light text-saffron-dark border border-saffron/30 font-bold text-sm">बची हुई लिस्ट कॉपी करें</button>
+            <button type="button" onclick="orderSamagriWithPandit()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">सामग्री +₹501 के साथ बुक करें</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: बुकिंग (Strict RBAC) -->
+      <section id="view-admin" class="hidden space-y-4">
+        <div id="dashboard-mode-switcher" class="hidden grid-cols-2 gap-2 bg-amber-100/80 p-1 rounded-2xl border border-gold/40">
+          <button id="mode-my-bookings" type="button" onclick="switchDashboardMode('my')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-saffron-dark shadow-sm">मेरी बुकिंग</button>
+          <button id="mode-admin-panel" type="button" onclick="switchDashboardMode('admin')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-stone-600 flex items-center justify-center gap-1.5"><span>एडमिन पैनल</span><span id="admin-all-badge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-saffron text-white font-extrabold">0</span></button>
+        </div>
+        <div id="pandit-mode-switcher" class="hidden grid-cols-2 gap-2 bg-emerald-100/80 p-1 rounded-2xl border border-emerald-300">
+          <button id="mode-pandit-my" type="button" onclick="switchDashboardMode('my')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-emerald-900">मेरी बुकिंग</button>
+          <button id="mode-pandit-panel" type="button" onclick="switchDashboardMode('pandit')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-emerald-800 shadow-sm flex items-center justify-center gap-1.5"><span>पंडित पैनल</span><span id="pandit-assigned-badge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-emerald-700 text-white font-extrabold">0</span></button>
+        </div>
+        <div class="bg-white rounded-2xl border border-gold/35 px-4 py-2.5 flex items-center justify-between gap-2 text-xs shadow-xs">
+          <div class="min-w-0"><span class="text-stone-500">खाता:</span><strong id="user-display-email" class="text-charcoal ml-1 break-all">लॉगिन नहीं हुआ</strong></div>
+          <button type="button" onclick="logoutCurrentUser()" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold border border-red-200">लॉगआउट</button>
+        </div>
+
+        <div id="panel-my-bookings" class="space-y-3.5">
+          <div class="flex items-center justify-between px-1"><h3 class="text-base font-extrabold text-charcoal">आपकी ऑनलाइन बुकिंग</h3><button type="button" onclick="switchTab('book')" class="text-xs font-bold text-saffron hover:underline">+ नई बुकिंग</button></div>
+          <div id="my-bookings-list" class="space-y-3.5"></div>
+        </div>
+
+        <div id="panel-pandit-mode" class="hidden space-y-3.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div><h3 class="text-base font-extrabold text-emerald-900">पंडित जी का डैशबोर्ड</h3><p class="text-[11px] text-emerald-800">आपको एडमिन द्वारा सौंपी गई सभी बुकिंग यहाँ दिखेंगी।</p></div>
+            <span id="pandit-panel-name" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-emerald-800 border border-emerald-300 shrink-0">-</span>
+          </div>
+          <div id="pandit-bookings-list" class="space-y-3.5"></div>
+        </div>
+
+        <div id="panel-admin-mode" class="hidden space-y-4">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white rounded-2xl p-3 border border-gold/30 text-center shadow-sm"><div id="stat-total" class="text-xl font-extrabold">0</div><div class="text-[11px] text-stone-500 mt-0.5">कुल बुकिंग</div></div>
+            <div class="bg-white rounded-2xl p-3 border border-amber-200 text-center shadow-sm"><div id="stat-pending" class="text-xl font-extrabold text-amber-600">0</div><div class="text-[11px] text-stone-500 mt-0.5">पेंडिंग</div></div>
+            <div class="bg-white rounded-2xl p-3 border border-emerald-200 text-center shadow-sm"><div id="stat-confirmed" class="text-xl font-extrabold text-emerald-700">0</div><div class="text-[11px] text-stone-500 mt-0.5">कन्फर्म</div></div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 flex items-center justify-between gap-2">
+            <div><strong>पेमेंट मोड:</strong> सीधा UPI (0% शुल्क) सक्रिय<div class="font-mono text-[11px] text-emerald-800 mt-0.5">9166031751-3@ybl</div></div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">चालू</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200">
+            <button id="admin-sub-bookings" type="button" onclick="switchAdminSubTab('bookings')" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-saffron-dark shadow-sm">सभी बुकिंग</button>
+            <button id="admin-sub-pandits" type="button" onclick="switchAdminSubTab('pandits')" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-stone-600 flex items-center justify-center gap-1"><span>पंडित सूची</span><span id="pandit-count-badge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-saffron text-white font-extrabold">0</span></button>
+            <button id="admin-sub-services" type="button" onclick="switchAdminSubTab('services')" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-stone-600">सेवा व रेट</button>
+          </div>
+          <div id="admin-bookings-panel"><div id="admin-bookings-list" class="space-y-3.5"></div></div>
+          <div id="admin-pandits-panel" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-gold/40 shadow-sm overflow-hidden">
+              <div class="bg-gradient-to-r from-saffron-light to-amber-50 px-4 py-3 border-b border-gold/30 flex items-center justify-between gap-2">
+                <div><h3 class="text-base font-extrabold text-saffron-dark">नया पंडित जोड़ें</h3><p class="text-[11px] text-stone-600">बुकिंग आने पर सीधे असाइन करके भेजें</p></div>
+                <button type="button" onclick="seedDefaultPandits()" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white border border-gold/50 text-saffron-dark">2 डिफ़ॉल्ट जोड़ें</button>
+              </div>
+              <form id="add-pandit-form" class="p-4 space-y-3" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div><label class="block text-xs font-bold mb-1">पंडित जी का नाम *</label><input type="text" id="pandit-name" required placeholder="पूरा नाम लिखें" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">मोबाइल नंबर *</label><input type="tel" id="pandit-phone" maxlength="10" required placeholder="10 अंकों का नंबर" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">विशेषज्ञता *</label><input type="text" id="pandit-specialty" required placeholder="विवाह, वास्तु, कथा" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">क्षेत्र / गांव *</label><input type="text" id="pandit-area" required placeholder="बालेसर सत्ता, जोधपुर" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">पंडित जी की ईमेल आईडी</label><input type="email" id="pandit-email" autocomplete="off" placeholder="लॉगिन ईमेल आईडी" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">+ पंडित जोड़ें</button>
+              </form>
+            </div>
+            <div id="pandits-list" class="space-y-3"></div>
+          </div>
+          <div id="admin-services-panel" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-gold/40 shadow-sm overflow-hidden">
+              <div class="bg-gradient-to-r from-saffron-light to-amber-50 px-4 py-3 border-b border-gold/30 flex items-center justify-between gap-2">
+                <div><h3 class="text-base font-extrabold text-saffron-dark">पूजा सेवा व रेट अपडेट करें</h3><p class="text-[11px] text-stone-600">बदला गया रेट सभी ग्राहकों के ऐप में तुरंत दिखेगा</p></div>
+                <button type="button" onclick="resetServiceForm()" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white border border-gold/50 text-saffron-dark">नया फॉर्म</button>
+              </div>
+              <form id="admin-service-form" class="p-4 space-y-3" novalidate>
+                <input type="hidden" id="srv-edit-id" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">पूजा / सेवा का नाम *</label><input type="text" id="srv-name" required placeholder="पूजा का नाम लिखें" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">कैटेगरी</label><select id="srv-category" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm"><option value="pooja">पूजा व हवन</option><option value="sanskar">हिंदू संस्कार</option><option value="consultation">ज्योतिष परामर्श</option></select></div>
+                  <div><label class="block text-xs font-bold mb-1">दक्षिणा / रेट (₹) *</label><input type="number" id="srv-price" required placeholder="जैसे: 2500" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">अवधि</label><input type="text" id="srv-duration" placeholder="जैसे: 2 घंटे" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                  <div><label class="block text-xs font-bold mb-1">संक्षिप्त विवरण</label><input type="text" id="srv-desc" placeholder="पूजा का महत्व" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm" /></div>
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">सेवा व रेट सेव करें</button>
+              </form>
+            </div>
+            <div id="admin-services-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-5 py-4 bg-amber-50/70 border-t border-gold/25 text-center text-xs text-stone-600 space-y-1">
+      <p class="font-bold text-charcoal">श्री सीताराम ज्योतिष परामर्श केंद्र • बालेसर सत्ता, जोधपुर</p>
+      <p class="text-[11px] text-stone-500">ऑनलाइन लाइव बुकिंग • संपूर्ण हिंदू संस्कार एवं सटीक ज्योतिष परामर्श</p>
+      <button type="button" onclick="showWelcomeScreen()" class="text-[10px] font-bold text-stone-500 hover:text-saffron-dark pt-1">भूमिका बदलें</button>
+    </footer>
+  </div>
+
+  <!-- Welcome Role Selection Screen -->
+  <div id="welcome-role-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-gradient-to-br from-saffron-deep via-saffron to-saffron-dark">
+    <div class="w-full max-w-md bg-cream rounded-3xl shadow-2xl overflow-hidden border border-gold/50">
+      <div class="header-pattern text-white p-6 text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-gold/60 flex items-center justify-center shadow-md"><span class="text-4xl font-bold text-gold-light">ॐ</span></div>
+        <h2 class="text-xl font-extrabold leading-snug">श्री सीताराम ज्योतिष परामर्श केंद्र</h2>
+        <p class="text-xs text-orange-100 font-medium">बालेसर सत्ता, जोधपुर • कृपया अपनी भूमिका चुनें</p>
+      </div>
+      <div class="p-6 space-y-3.5">
+        <button type="button" onclick="enterAsYajman()" class="w-full p-4 rounded-2xl bg-gradient-to-r from-saffron-deep to-saffron text-white text-left shadow-md flex items-center justify-between gap-3">
+          <div><div class="text-base font-extrabold">मैं यजमान (ग्राहक) हूँ</div><div class="text-xs text-orange-100 mt-0.5">मोबाइल नंबर व पासवर्ड से लॉगिन करें</div></div>
+          <span class="text-2xl">→</span>
+        </button>
+        <button type="button" onclick="enterAsPandit()" class="w-full p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-600 text-emerald-950 text-left shadow-sm flex items-center justify-between gap-3">
+          <div><div class="text-base font-extrabold">मैं पंडित जी हूँ</div><div class="text-xs text-emerald-800 mt-0.5">ईमेल से लॉगिन करें या नया रजिस्ट्रेशन करें</div></div>
+          <span class="text-2xl text-emerald-700">🙏</span>
+        </button>
+        <button type="button" onclick="openAdminAuthModal()" class="w-full pt-2 text-xs font-bold text-stone-600 hover:text-saffron-dark text-center underline-offset-4 hover:underline">एडमिन लॉगिन के लिए यहाँ क्लिक करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Auth Modal -->
+  <div id="customer-auth-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-gold/40 my-auto">
+      <div class="bg-gradient-to-r from-saffron-deep to-saffron text-white px-5 py-4 flex items-center justify-between header-pattern">
+        <div><h3 class="text-base font-extrabold">यजमान (ग्राहक) लॉगिन</h3><p class="text-[11px] text-orange-100">अपने मोबाइल नंबर और पासवर्ड से प्रवेश करें</p></div>
+        <button type="button" onclick="closeCustomerAuthModal(); showWelcomeScreen();" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-amber-50 p-1 rounded-2xl border border-gold/40">
+          <button id="cust-tab-login" type="button" onclick="switchCustomerAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-white text-saffron-dark shadow-sm">लॉगिन करें</button>
+          <button id="cust-tab-register" type="button" onclick="switchCustomerAuthTab('register')" class="py-2 rounded-xl text-xs font-bold text-stone-600">नया खाता बनाएं</button>
+        </div>
+        <div id="cust-login-view" class="space-y-3">
+          <div><label class="block text-xs font-bold mb-1">मोबाइल नंबर (10 अंक)</label><input type="tel" id="c-login-phone" maxlength="10" autocomplete="off" placeholder="10 अंकों का मोबाइल नंबर दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">पासवर्ड</label><input type="password" id="c-login-pass" autocomplete="new-password" placeholder="अपना पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div id="c-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+          <button type="button" onclick="handleCustomerLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">लॉगिन करें</button>
+        </div>
+        <div id="cust-register-view" class="hidden space-y-2.5">
+          <div><label class="block text-xs font-bold mb-1">पूरा नाम *</label><input type="text" id="c-reg-name" autocomplete="off" placeholder="अपना पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">मोबाइल नंबर (10 अंक) *</label><input type="tel" id="c-reg-phone" maxlength="10" autocomplete="off" placeholder="10 अंकों का मोबाइल नंबर दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">नया पासवर्ड (कम से कम 6 अक्षर) *</label><input type="password" id="c-reg-pass" autocomplete="new-password" placeholder="नया पासवर्ड बनाएं" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div id="c-reg-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+          <button type="button" onclick="handleCustomerRegister()" class="w-full py-3 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">नया खाता बनाएं व आगे बढ़ें</button>
+        </div>
+        <button type="button" onclick="closeCustomerAuthModal(); showWelcomeScreen();" class="w-full py-1.5 text-xs font-bold text-stone-500">वापस जाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pandit Auth Modal -->
+  <div id="pandit-auth-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-emerald-300 my-auto">
+      <div class="bg-gradient-to-r from-emerald-700 to-emerald-800 text-white px-5 py-4 flex items-center justify-between">
+        <div><h3 class="text-base font-extrabold">पंडित जी लॉगिन / रजिस्ट्रेशन</h3><p class="text-[11px] text-emerald-100">नए रजिस्ट्रेशन पर एडमिन अप्रूवल आवश्यक है</p></div>
+        <button type="button" onclick="closePanditAuthModal(); showWelcomeScreen();" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-emerald-50 p-1 rounded-2xl border border-emerald-200">
+          <button id="pandit-tab-login" type="button" onclick="switchPanditAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-white text-emerald-800 shadow-sm">लॉगिन करें</button>
+          <button id="pandit-tab-register" type="button" onclick="switchPanditAuthTab('register')" class="py-2 rounded-xl text-xs font-bold text-emerald-900">नया रजिस्ट्रेशन</button>
+        </div>
+        <div id="pandit-login-view" class="space-y-3">
+          <div><label class="block text-xs font-bold mb-1">ईमेल आईडी</label><input type="email" id="p-login-email" autocomplete="off" placeholder="अपनी ईमेल आईडी दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">पासवर्ड</label><input type="password" id="p-login-pass" autocomplete="new-password" placeholder="अपना पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div id="p-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+          <button type="button" onclick="handlePanditLogin()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">पंडित जी लॉगिन करें</button>
+        </div>
+        <div id="pandit-register-view" class="hidden space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="block text-xs font-bold mb-1">पूरा नाम *</label><input type="text" id="p-reg-name" autocomplete="off" placeholder="पूरा नाम लिखें" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">मोबाइल नंबर *</label><input type="tel" id="p-reg-phone" maxlength="10" autocomplete="off" placeholder="10 अंकों का नंबर" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">विशेषज्ञता *</label><input type="text" id="p-reg-specialty" autocomplete="off" placeholder="विवाह, वास्तु, कथा" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">क्षेत्र / गांव *</label><input type="text" id="p-reg-area" autocomplete="off" placeholder="बालेसर सत्ता, जोधपुर" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">ईमेल आईडी *</label><input type="email" id="p-reg-email" autocomplete="off" placeholder="ईमेल आईडी दर्ज करें" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">नया पासवर्ड (कम से कम 6 अक्षर) *</label><input type="password" id="p-reg-pass" autocomplete="new-password" placeholder="पासवर्ड बनाएं" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" /></div>
+          <div id="p-reg-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+          <button type="button" onclick="handlePanditRegister()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">रजिस्टर करें व अप्रूवल के लिए भेजें</button>
+        </div>
+        <button type="button" onclick="closePanditAuthModal(); showWelcomeScreen();" class="w-full py-1.5 text-xs font-bold text-stone-500">वापस जाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Auth Modal (BLANK, ZERO HINTS) -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-gold/40">
+      <div class="bg-gradient-to-r from-saffron-deep to-saffron text-white px-5 py-4 flex items-center justify-between header-pattern">
+        <div><h3 class="text-base font-extrabold">एडमिन लॉगिन</h3><p class="text-[11px] text-orange-100">केवल केंद्र संचालक के लिए सुरक्षित पैनल</p></div>
+        <button type="button" onclick="closeAdminAuthModal(); showWelcomeScreen();" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="space-y-3">
+          <div><label for="admin-login-email" class="block text-xs font-bold mb-1">एडमिन ईमेल आईडी</label><input type="email" id="admin-login-email" autocomplete="off" placeholder="अपनी ईमेल आईडी दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div><label for="admin-login-pass" class="block text-xs font-bold mb-1">पासवर्ड</label><input type="password" id="admin-login-pass" autocomplete="new-password" placeholder="पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" /></div>
+          <div id="admin-login-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+          <button type="button" onclick="handleAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-saffron-deep to-saffron text-white font-extrabold text-sm shadow-sm">एडमिन लॉगिन करें</button>
+        </div>
+        <button type="button" onclick="closeAdminAuthModal(); showWelcomeScreen();" class="w-full py-1.5 text-xs font-bold text-stone-500">वापस जाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account & Change Password Modal -->
+  <div id="account-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-gold/40 my-auto">
+      <div class="bg-gradient-to-r from-saffron-deep to-saffron text-white px-5 py-4 flex items-center justify-between header-pattern">
+        <div><h3 class="text-base font-extrabold">खाता व पासवर्ड बदलें</h3><p class="text-[11px] text-orange-100">डेमो मोड (लोकल पासवर्ड अपडेट)</p></div>
+        <button type="button" onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-cream rounded-2xl p-3 border border-gold/30 text-xs space-y-1">
+          <div><span class="text-stone-500">वर्तमान खाता:</span> <strong id="acc-modal-user">लॉगिन नहीं हुआ</strong></div>
+          <div><span class="text-stone-500">भूमिका:</span> <strong id="acc-modal-role" class="text-saffron-dark">-</strong></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-extrabold text-saffron-dark">पासवर्ड बदलें</div>
+          <input type="password" id="cp-current-pass" placeholder="वर्तमान पासवर्ड" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs" />
+          <input type="password" id="cp-new-pass" placeholder="नया पासवर्ड (कम से कम 6 अक्षर)" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs" />
+          <div id="cp-msg" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></div>
+          <button type="button" onclick="handleChangePasswordDemo()" class="w-full py-2.5 rounded-xl bg-charcoal text-white text-xs font-bold">पासवर्ड अपडेट करें</button>
+        </div>
+        <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2">
+          <button type="button" onclick="closeAccountModal(); showWelcomeScreen();" class="text-xs font-bold text-saffron hover:underline">भूमिका बदलें</button>
+          <button type="button" onclick="logoutCurrentUser(); closeAccountModal();" class="text-xs font-bold text-red-600 hover:underline">लॉगआउट</button>
+          <button type="button" onclick="closeAccountModal()" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">बंद करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-gold/40">
+      <div class="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white p-5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-white/20 flex items-center justify-center mb-2 text-2xl font-bold">✓</div>
+        <h3 class="text-lg font-extrabold">बुकिंग सुरक्षित हो गई!</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="modal-booking-details" class="bg-cream rounded-2xl p-4 border border-gold/30 text-sm space-y-1.5"></div>
+        <button id="modal-copy-btn" type="button" class="w-full py-3 rounded-xl bg-saffron text-white font-extrabold text-sm">WhatsApp के लिए डिटेल कॉपी करें</button>
+        <button type="button" onclick="closeModalAndViewAdmin()" class="w-full py-2.5 rounded-xl bg-saffron-light text-saffron-dark font-bold text-sm">मेरी बुकिंग देखें</button>
+        <button type="button" onclick="closeModal()" class="w-full py-1.5 text-xs font-bold text-stone-500">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI Payment Modal -->
+  <div id="payment-gateway-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-saffron flex items-center justify-center font-extrabold text-lg shrink-0 border border-gold/50">ॐ</div>
+          <div class="min-w-0"><div class="text-sm font-extrabold truncate">श्री सीताराम ज्योतिष परामर्श केंद्र</div><div class="text-[11px] text-blue-200">सीधा UPI पेमेंट (0% शुल्क)</div></div>
+        </div>
+        <div class="text-right shrink-0 ml-2"><div class="text-[10px] text-blue-200 uppercase">देय राशि</div><div id="pg-amount" class="text-lg font-extrabold text-gold-light">₹501</div></div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-center space-y-2">
+          <div class="text-[11px] font-bold text-slate-600">पेमेंट भेजने हेतु आधिकारिक UPI ID</div>
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-sm sm:text-base font-extrabold text-blue-950 font-mono select-all">9166031751-3@ybl</span>
+            <button type="button" onclick="copyMerchantUpi()" class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-[11px] font-bold">कॉपी करें</button>
+          </div>
+          <a id="pg-upi-intent-link" href="upi://pay?pa=9166031751-3@ybl&pn=Shri%20Sitaram%20Jyotish&cu=INR" class="mt-2 inline-flex w-full items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">PhonePe / GPay / Paytm से पेमेंट करें</a>
+        </div>
+        <div class="space-y-2">
+          <label for="pg-utr-input" class="block text-xs font-bold text-slate-800">पेमेंट के बाद 12 अंकों का UTR / Transaction ID दर्ज करें <span class="text-red-600">*</span></label>
+          <input type="text" id="pg-utr-input" placeholder="12 अंकों का UTR दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+          <div id="pg-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium"></div>
+        </div>
+        <button type="button" onclick="processDemoPayment()" class="w-full py-3.5 rounded-xl bg-blue-700 text-white font-extrabold text-sm">मैंने पेमेंट कर दिया — बुकिंग कन्फर्म करें</button>
+        <button type="button" onclick="closePaymentGateway()" class="w-full py-2 text-xs font-bold text-slate-500">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden toast-animate">
+    <div class="px-4 py-2.5 rounded-full bg-charcoal text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap border border-gold/40">
+      <span id="toast-message">सफलतापूर्वक अपडेट हो गया!</span>
+    </div>
+  </div>
+
+  <script>
+    const MERCHANT_UPI_ID = '9166031751-3@ybl';
+    const MERCHANT_NAME = 'Shri Sitaram Jyotish Paramarsh Kendra';
+    const ADMIN_EMAILS = ['kanwarsajoshi@gmail.com'];
+    const SAMAGRI_EXTRA_CHARGE = 501, NIVARAN_EXTRA_CHARGE = 500, TOKEN_AMOUNT = 501;
+    const KEYS = { users: 'sr_demo_users_v3', bookings: 'sr_demo_bookings_v3', pandits: 'sr_demo_pandits_v3', services: 'sr_demo_services_v3', adminPass: 'sr_demo_admin_pass_v3' };
+
+    const DEFAULT_SERVICES = [
+      { id: 'vastu-havan', name: 'वास्तु पूजन एवं हवन', category: 'pooja', price: 11000, duration: '3-4 घंटे', desc: 'नए घर/प्रतिष्ठान की शांति, वास्तु दोष निवारण व हवन।' },
+      { id: 'satyanarayan', name: 'सत्यनारायण कथा एवं पूजन', category: 'pooja', price: 2500, duration: '2 घंटे', desc: 'परिवार की सुख-समृद्धि व मनोकामना पूर्ति हेतु पावन कथा।' },
+      { id: 'rudrabhishek', name: 'रुद्राभिषेक पूजन', category: 'pooja', price: 2500, duration: '1.5 घंटे', desc: 'भगवान शिव का विशेष अभिषेक, स्वास्थ्य व शांति हेतु।' },
+      { id: 'navgrah-shanti', name: 'नवग्रह शांति एवं हवन', category: 'pooja', price: 3100, duration: '3 घंटे', desc: 'ग्रह दोष निवारण, विशेष जप एवं पूर्णाहुति हवन।' },
+      { id: 'bhoomi-pujan', name: 'नींव / भूमि पूजन', category: 'pooja', price: 2100, duration: '1.5 घंटे', desc: 'नए भवन या मकान निर्माण से पूर्व शुभ नींव एवं भूमि पूजन।' },
+      { id: 'sundarkand', name: 'सुंदरकांड संगीतमय पाठ', category: 'pooja', price: 3100, duration: '2.5-3 घंटे', desc: 'हनुमान जी की कृपा, सुख-शांति एवं संकट निवारण हेतु संगीतमय पाठ।' },
+      { id: 'dukaan-udghatan', name: 'नवीन प्रतिष्ठान / दुकान उद्घाटन पूजा', category: 'pooja', price: 2100, duration: '1.5 घंटे', desc: 'नए व्यापार, दुकान या ऑफिस के शुभ मुहूर्त में गणेश-लक्ष्मी पूजन।' },
+      { id: 'dhanteras-lakshmi', name: 'धनतेरस एवं लक्ष्मी पूजा', category: 'pooja', price: 1500, duration: '1 घंटा', desc: 'दीपावली व धनतेरस पर धन-धान्य व समृद्धि हेतु माँ लक्ष्मी पूजन।' },
+      { id: 'navratri-durga', name: 'नवरात्रि दुर्गा पूजा / घटस्थापना', category: 'pooja', price: 2500, duration: '1.5 घंटे', desc: 'नवरात्रि घटस्थापना, जवारा रोपण एवं माँ दुर्गा का विशेष पूजन।' },
+      { id: 'akhand-ramayan', name: 'अखंड रामायण पाठ (24 घंटे)', category: 'pooja', price: 7100, duration: '24 घंटे', desc: 'श्री रामचरितमानस का 24 घंटे का अखंड पाठ, पूजन एवं पूर्णाहुति।' },
+      { id: 'durga-saptashati', name: 'दुर्गा सप्तशती पाठ', category: 'pooja', price: 2500, duration: '2.5-3 घंटे', desc: 'संकट नाश, शक्ति व सुरक्षा हेतु श्री दुर्गा सप्तशती का संपूर्ण पाठ।' },
+      { id: 'gita-paath', name: 'श्रीमद्भगवद्गीता पाठ', category: 'pooja', price: 2100, duration: '2-3 घंटे', desc: 'मानसिक शांति, ज्ञान व पारिवारिक कल्याण हेतु गीता पाठ।' },
+      { id: 'navchandi-yagya', name: 'नवचंडी यज्ञ एवं महाहवन', category: 'pooja', price: 15100, duration: '1-2 दिन', desc: 'माँ दुर्गा की विशेष कृपा व बड़े अनुष्ठान हेतु नवचंडी यज्ञ व हवन।' },
+      { id: 'vahan-badhavna', name: 'गाड़ी / वाहन बधावणा पूजन', category: 'pooja', price: 501, duration: '30-45 मिनट', desc: 'नई कार, बाइक, ट्रैक्टर आदि की सुरक्षा व शुभ यात्रा हेतु पूजन।' },
+      { id: 'mahamrityunjay-jaap', name: 'महामृत्युंजय मंत्र जाप', category: 'pooja', price: 5100, duration: '1 दिन (अनुष्ठान)', desc: 'उत्तम स्वास्थ्य, दीर्घायु व अकाल मृत्यु निवारण हेतु वैदिक जाप।' },
+      { id: 'antyeshti-karm', name: 'अंत्येष्टि एवं उत्तर कर्म', category: 'sanskar', price: 2100, duration: 'विधि अनुसार', desc: 'शास्त्रोक्त विधि से पिंड दान, तर्पण, पितृ पूजन व उत्तर कार्य।' },
+      { id: 'namkaran', name: 'सूर्य पूजा एवं नामकरण संस्कार', category: 'sanskar', price: 2100, duration: '2 घंटे', desc: 'नवजात शिशु का सूर्य पूजन व शुभ नामकरण संस्कार।' },
+      { id: 'vivah-package', name: 'संपूर्ण विवाह संस्कार पैकेज', category: 'sanskar', price: 21000, duration: 'संपूर्ण विवाह', desc: 'गणेश पूजन से विदाई तक विवाह की संपूर्ण दक्षिणा शामिल।' },
+      { id: 'sagai', name: 'सगाई / रोका पूजन', category: 'sanskar', price: 3100, duration: '1.5 घंटे', desc: 'मंगल तिलक, गणेश पूजन व सगाई की संपूर्ण विधि।' },
+      { id: 'mundan', name: 'मुंडन संस्कार', category: 'sanskar', price: 2100, duration: '1.5 घंटे', desc: 'शिशु के प्रथम केश कर्तन का वैदिक पूजन।' },
+      { id: 'annaprashan', name: 'अन्नप्राशन संस्कार', category: 'sanskar', price: 1500, duration: '1 घंटे', desc: 'शिशु को प्रथम बार शुभ मुहूर्त में अन्न ग्रहण कराना।' },
+      { id: 'upanayan', name: 'उपनयन (जनेऊ) संस्कार', category: 'sanskar', price: 5100, duration: '3 घंटे', desc: 'यज्ञोपवीत धारण एवं वैदिक हवन संस्कार।' },
+      { id: 'vivah-muhurat', name: 'विवाह मुहूर्त निर्धारण', category: 'consultation', price: 251, duration: 'परामर्श', desc: 'सटीक पंचांग गणना से शुभ विवाह मुहूर्त।' },
+      { id: 'kundli-milan', name: 'कुंडली मिलान (गुण मिलान)', category: 'consultation', price: 251, duration: '45 मिनट', desc: 'अष्टकूट मिलान, मांगलिक दोष व वैवाहिक सुख विश्लेषण।' },
+      { id: 'janam-kundli', name: 'जन्म कुंडली विश्लेषण', category: 'consultation', price: 251, duration: '45 मिनट', desc: 'करियर, व्यापार, स्वास्थ्य व दशा-महादशा के सटीक उपाय।' },
+      { id: 'vastu-consult', name: 'ऑनलाइन वास्तु परामर्श', category: 'consultation', price: 251, duration: '45 मिनट', desc: 'नक्शे के अनुसार घर/दुकान के वास्तु सुझाव।' },
+      { id: 'nakshatra-muhurat', name: 'नक्षत्र एवं मुहूर्त परामर्श', category: 'consultation', price: 251, duration: '30 मिनट', desc: 'शुभ नक्षत्र, चौघड़िया व सटीक मुहूर्त की जानकारी।' }
+    ];
+
+    const SAMAGRI_LISTS = {
+      'antyeshti-karm': [
+        '【पिंड दान सामग्री】 जौ का आटा (1-2 किग्रा), काले तिल (250 ग्राम), शुद्ध देशी घी (250 ग्राम)',
+        '【पिंड दान सामग्री】 शहद, गंगाजल, कच्चा दूध, कुशा (डाभ), दूर्वा, पलाश या पत्तल दोने',
+        '【पिंड दान सामग्री】 जनेऊ जोड़ा (2-3), सफेद कपड़ा (1.25 मीटर), कच्चा सूत',
+        '【तर्पण एवं पितृ पूजन】 तांबे/पीतल की परात या थाली, लोटा, जल कलश',
+        '【तर्पण एवं पितृ पूजन】 सफेद फूल, रोली (कंकू), चंदन, अक्षत (चावल), मोली (नाड़ा)',
+        '【तर्पण एवं पितृ पूजन】 धूपबत्ती, अगरबत्ती, कपूर, दीपक, रूई बत्ती, माचिस, सुपारी',
+        'घर से व मारवाड़ी परंपरा: पंचामृत, तुलसी दल, सीधा सामग्री (गेहूँ/चावल, दाल, घी, गुड़)',
+        'घर से व मारवाड़ी परंपरा: पगड़ी/पाग (उत्तराधिकारी हेतु), जल का बड़ा पात्र व दरी/आसन'
+      ],
+      default: [
+        'रोली (कंकू), मोली (कलावा/नाड़ा), अक्षत (चावल)',
+        'सुपारी (5-11), लौंग व इलायची, जनेऊ जोड़ा',
+        'धूपबत्ती, अगरबत्ती, कपूर, माचिस',
+        'देसी घी व रूई की बत्ती, गंगाजल, शहद, चंदन',
+        'नारियल (जटा वाला 1), हल्दी पाउडर, पीला या लाल कपड़ा',
+        'घर से: ताजे फूल व माला, ऋतु फल व मिठाई/प्रसाद',
+        'घर से: ताँबे/पीतल का लोटा (कलश), थाली, कटोरी व दीपक'
+      ]
+    };
+
+    const BHAKTI_DATA = {
+      aarti: [
+        {
+          id: 'ganesh',
+          title: 'श्री गणेश जी की संपूर्ण आरती',
+          text: `जय गणेश, जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nएकदन्त दयावन्त, चार भुजाधारी।\nमाथे पर तिलक सोहे, मूसे की सवारी॥\n\nपान चढ़े फूल चढ़े, और चढ़े मेवा।\nलड्डुअन का भोग लगे, सन्त करें सेवा॥\n\nअन्धे को आँख देत, कोढ़िन को काया।\nबाँझन को पुत्र देत, निर्धन को माया॥\n\nसूरश्याम शरण आए, सफल कीजे सेवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nजय गणेश, जय गणेश, जय गणेश देवा।`
+        },
+        {
+          id: 'vishnu',
+          title: 'श्री विष्णु भगवान की संपूर्ण आरती (ॐ जय जगदीश हरे)',
+          text: `ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥\n\nजो ध्यावे फल पावे, दुख विनसे मन का।\nसुख-सम्पत्ति घर आवे, कष्ट मिटे तन का॥\n\nमात-पिता तुम मेरे, शरण गहूँ मैं किसकी।\nतुम बिन और न दूजा, आस करूँ मैं जिसकी॥\n\nतुम पूरण परमात्मा, तुम अन्तर्यामी।\nपारब्रह्म परमेश्वर, तुम सब के स्वामी॥\n\nतुम करुणा के सागर, तुम पालनकर्ता।\nमैं मूरख खल कामी, कृपा करो भर्ता॥\n\nतुम हो एक अगोचर, सबके प्राणपति।\nकिस विधि मिलूँ दयामय, तुमको मैं कुमति॥\n\nदीनबन्धु दुखहर्ता, तुम ठाकुर मेरे।\nअपने हाथ उठाओ, द्वार पड़ा तेरे॥\n\nविषय-विकार मिटाओ, पाप हरो देवा।\nश्रद्धा-भक्ति बढ़ाओ, संतन की सेवा॥\n\nतन-मन-धन और सब कुछ है तेरा।\nतेरा तुझको अर्पण, क्या लागे मेरा॥\n\nश्री जगदीश जी की आरती, जो कोई नर गावे।\nकहत शिवानन्द स्वामी, मनवांछित फल पावे॥`
+        },
+        {
+          id: 'shiv',
+          title: 'श्री शिव जी की संपूर्ण आरती',
+          text: `ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।\nब्रह्मा, विष्णु, सदाशिव, अर्द्धांगी धारा॥\n\nएकानन चतुरानन पंचानन राजे।\nहंसासन गरुड़ासन वृषवाहन साजे॥\n\nदो भुज चार चतुर्भुज दसभुज अति सोहे।\nत्रिगुण रूप निरखते त्रिभुवन जन मोहे॥\n\nअक्षमाला वनमाला मुण्डमाला धारी।\nत्रिपुरारी कंसारी कर माला धारी॥\n\nश्वेताम्बर पीताम्बर बाघम्बर अंगे।\nसनकादिक गरुणादिक भूतादिक संगे॥\n\nकर के मध्य कमण्डलु चक्र त्रिशूलधारी।\nसुखकारी दुखहारी जगपालनकारी॥\n\nब्रह्मा विष्णु सदाशिव जानत अविवेका।\nप्रणवाक्षर के मध्ये ये तीनों एका॥\n\nत्रिगुण स्वामी जी की आरती जो कोई नर गावे।\nकहत शिवानन्द स्वामी मनवांछित फल पावे॥`
+        },
+        {
+          id: 'hanuman',
+          title: 'श्री हनुमान जी की संपूर्ण आरती',
+          text: `आरती कीजै हनुमान लला की।\nदुष्ट दलन रघुनाथ कला की॥\n\nजाके बल से गिरिवर कांपे।\nरोग दोष जाके निकट न झांके॥\n\nअंजनि पुत्र महाबलदायी।\nसंतन के प्रभु सदा सहाई॥\n\nदे बीरा रघुनाथ पठाए।\nलंका जारि सिया सुध लाए॥\n\nलंका सो कोट समुद्र सी खाई।\nजात पवनसुत बार न लाई॥\n\nलंका जारि असुर संहारे।\nसियाराम जी के काज संवारे॥\n\nलक्ष्मण मूर्छित पड़े सकारे।\nआणि संजीवन प्राण उबारे॥\n\nपैठि पाताल तोरि जमकारे।\nअहिरावण की भुजा उखारे॥\n\nबाएं भुजा असुर दल मारे।\nदाहिने भुजा संतजन तारे॥\n\nसुर-नर-मुनि जन आरती उतारें।\nजय जय जय हनुमान उचारें॥\n\nकंचन थार कपूर लौ छाई।\nआरती करत अंजना माई॥\n\nजो हनुमानजी की आरती गावै।\nबसि बैकुण्ठ परम पद पावै॥`
+        },
+        {
+          id: 'lakshmi',
+          title: 'श्री महालक्ष्मी जी की संपूर्ण आरती',
+          text: `ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता।\nतुमको निशदिन सेवत, हर विष्णु विधाता॥\n\nउमा, रमा, ब्रह्माणी, तुम ही जग माता।\nसूर्य-चन्द्रमा ध्यावत, नारद ऋषि गाता॥\n\nदुर्गा रूप निरंजनी, सुख सम्पत्ति दाता।\nजो कोई तुमको ध्यावत, ऋद्धि-सिद्धि धन पाता॥\n\nतुम पाताल निवासिनि, तुम ही शुभ दाता।\nकर्म प्रभाव प्रकाशिनि, भवनिधि की त्राता॥\n\nजिस घर में तुम रहतीं, सब सद्गुण आता।\nसब सम्भव हो जाता, मन नहीं घबराता॥\n\nतुम बिन यज्ञ न होते, वस्त्र न कोई पाता।\nखान-पान का वैभव, सब तुमसे आता॥\n\nशुभ गुण मंदिर सुन्दर, क्षीरोदधि जाता।\nरत्न चतुर्दश तुम बिन, कोई नहीं पाता॥\n\nमहालक्ष्मी जी की आरती, जो कोई जन गाता।\nउर आनन्द समाता, पाप उतर जाता॥`
+        },
+        {
+          id: 'durga',
+          title: 'श्री दुर्गा (अम्बे) जी की संपूर्ण आरती',
+          text: `जय अम्बे गौरी, मैया जय श्यामा गौरी।\nतुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी॥\n\nमाँग सिन्दूर विराजत, टीको मृगमद को।\nउज्ज्वल से दोउ नैना, चन्द्रवदन नीको॥\n\nकनक समान कलेवर, रक्ताम्बर राजे।\nरक्तपुष्प गल माला, कण्ठन पर साजे॥\n\nकेहरि वाहन राजत, खड्ग खप्पर धारी।\nसुर-नर-मुनि जन सेवत, तिनके दुखहारी॥\n\nकानन कुण्डल शोभित, नासाग्रे मोती।\nकोटिक चन्द्र दिवाकर, सम राजत ज्योति॥\n\nशुम्भ-निशुम्भ बिदारे, महिषासुर घाती।\nधूम्र विलोचन नैना, निशदिन मदमाती॥\n\nचण्ड-मुण्ड संहारे, शोणित बीज हरे।\nमधु-कैटभ दोउ मारे, सुर भयहीन करे॥\n\nब्रह्माणी रुद्राणी तुम कमला रानी।\nआगम-निगम बखानी, तुम शिव पटरानी॥\n\nचौंसठ योगिनि मंगल गावत, नृत्य करत भैरूँ।\nबाजत ताल मृदंगा, अरु बाजत डमरू॥\n\nतुम ही जग की माता, तुम ही हो भरता।\nभक्तन की दु:ख हरता, सुख सम्पत्ति करता॥\n\nभुजा चार अति शोभित, वर-मुद्रा धारी।\nमनवांछित फल पावत, सेवत नर-नारी॥\n\nकंचन थाल विराजत, अगर कपूर बाती।\nश्री मालकेतु में राजत, कोटि रतन ज्योति॥\n\nश्री अम्बे जी की आरती, जो कोई नर गावे।\nकहत शिवानन्द स्वामी, सुख सम्पत्ति पावे॥`
+        },
+        {
+          id: 'satyanarayan',
+          title: 'श्री सत्यनारायण भगवान की संपूर्ण आरती',
+          text: `जय लक्ष्मी रमणा, स्वामी जय लक्ष्मी रमणा।\nसत्यनारायण स्वामी, जन पातक हरणा॥\n\nरत्न जड़ित सिंहासन, अद्भुत छवि राजे।\nनारद करत निराजन, घण्टा ध्वनि बाजे॥\n\nप्रकट भए कलि कारण, द्विज को दरस दियो।\nबूढ़ो ब्राह्मण बनकर, कंचन महल कियो॥\n\nदुर्बल भील कठारो, जिन पर कृपा करी।\nचन्द्रचूड़ एक राजा, तिनकी विपत्ति हरी॥\n\nवैश्य मनोरथ पायो, श्रद्धा तज दीनी।\nसो फल भोग्यो प्रभुजी, फिर अस्तुति कीनी॥\n\nभाव भक्ति के कारण, छिन-छिन रूप धर्यो।\nश्रद्धा धारण कीनी, तिनको काज सर्यो॥\n\nग्वाल-बाल संग राजा, वन में भक्ति करी।\nमनवांछित फल दीन्हो, दीनदयालु हरी॥\n\nचढ़त प्रसाद सवाया, कदली फल मेवा।\nधूप दीप तुलसी से, राजी सत्यदेवा॥\n\nश्री सत्यनारायण जी की आरती, जो कोई नर गावे।\nकहत शिवानन्द स्वामी, सुख-सम्पत्ति पावे॥`
+        },
+        {
+          id: 'ram',
+          title: 'श्री रामचंद्र जी की संपूर्ण आरती',
+          text: `श्री रामचंद्र कृपालु भजु मन, हरण भवभय दारुणम्।\nनव कंज लोचन कंज मुख कर कंज पद कंजारुणम्॥\n\nकन्दर्प अगणित अमित छवि, नव नील नीरद सुन्दरम्।\nपट पीत मानहुँ तड़ित रुचि शुचि नौमि जनक सुतावरम्॥\n\nभजु दीनबन्धु दिनेश दानव, दैत्य वंश निकन्दनम्।\nरघुनन्द आनन्द कन्द कोसल, चन्द दशरथ नन्दनम्॥\n\nसिर मुकुट कुंडल तिलक चारु, उदारु अङ्ग विभूषणम्।\nआजानुभुज शर चाप धर, संग्राम जित खरदूषणम्॥\n\nइति वदति तुलसीदास शंकर, शेष मुनि मन रंजनम्।\nमम हृदय कंज निवास कुरु, कामादि खलदल गंजनम्॥\n\nमनु जाहिं राचेउ मिलिहि सो बरु सहज सुन्दर सांवरो।\nकरुना निधान सुजान सीलु सनेहु जानत रावरो॥`
+        },
+        {
+          id: 'krishna',
+          title: 'श्री कृष्ण (कुंजबिहारी) जी की संपूर्ण आरती',
+          text: `आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की॥\nगले में बैजंती माला, बजावै मुरली मधुर बाला।\nश्रवण में कुण्डल झलकाला, नंद के आनंद नंदलाला।\nगगन सम अंग कांति काली, राधिका चमक रही आली।\nलतन में ठाढ़े बनमाली; भ्रमर सी अलक, कस्तूरी तिलक,\nचंद्र सी झलक, ललित छवि श्यामा प्यारी की॥ श्री गिरिधर...\n\nकनकमय मोर मुकुट बिलसै, देवता दरसन को तरसैं।\nगगन सों सुमन रासि बरसै, बजे मुरचंग, मधुर मिरदंग,\nग्वालिन संग, अतुल रति गोप कुमारी की॥ श्री गिरिधर...\n\nजहां ते प्रकट भई गंगा, कलुष कलि हारिणि श्री गंगा।\nस्मरन ते होत मोह भंगा, बसी शिव सीस, जटा के बीच,\nहरै अघ कीच, चरन छवि श्री बनवारी की॥ श्री गिरिधर...\n\nचमकती उज्ज्वल तट रेनू, बज रही वृंदावन बेनू।\nचहुं दिसि गोपि ग्वाल धेनू, हंसत मृदु मंद, चांदनी चंद,\nकटत भव फंद, टेर सुन दीन दुखारी की॥ श्री गिरिधर...`
+        }
+      ],
+      mantra: [
+        { id: 'm1', title: 'प्रातः कर दर्शन मंत्र', text: 'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती। करमूले तु गोविन्दः प्रभाते करदर्शनम्॥' },
+        { id: 'm2', title: 'स्नान मंत्र', text: 'गंगे च यमुने चैव गोदावरि सरस्वति। नर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु॥' },
+        { id: 'm3', title: 'सूर्य अर्घ्य मंत्र', text: 'ॐ घृणि सूर्याय नमः॥' },
+        { id: 'm4', title: 'दीप प्रज्वलन मंत्र', text: 'शुभं करोति कल्याणमारोग्यं धनसंपदा। शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तुते॥' },
+        { id: 'm5', title: 'भोजन मंत्र', text: 'ॐ सह नाववतु। सह नौ भुनक्तु। सह वीर्यं करवावहै॥' },
+        { id: 'm6', title: 'शांति मंत्र', text: 'ॐ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः। ॐ शान्तिः शान्तिः शान्तिः॥' },
+        { id: 'm7', title: 'गायत्री मंत्र', text: 'ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं। भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्॥' },
+        { id: 'm8', title: 'महामृत्युंजय मंत्र', text: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥' },
+        { id: 'm9', title: 'श्री गणेश वंदना मंत्र', text: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥' },
+        { id: 'm10', title: 'नवग्रह स्तोत्र मंत्र', text: 'ब्रह्मा मुरारी त्रिपुरान्तकारी भानुः शशी भूमिसुतो बुधश्च। सर्वे ग्रहाः शान्तिकरा भवन्तु॥' }
+      ]
+    };
+
+    let currentUser = null, usersCache = [], bookingsCache = [], panditsCache = [], servicesCache = [];
+    let currentCategory = 'all', currentBhaktiCat = 'aarti', currentDashboardMode = 'my';
+    let pendingOnlineBooking = null, latestConfirmedBooking = null;
+
+    function formatINR(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+    function escapeHTML(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function getTodayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function formatDisplayDate(iso) { if (!iso) return '-'; const p = iso.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso; }
+    function generateBookingId() { return 'SR-' + Math.floor(10000 + Math.random() * 90000); }
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-message').textContent = msg; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2600); }
+    function copyTextToClipboard(text, msg) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast(msg || 'कॉपी हो गया!'); } catch (e) {} document.body.removeChild(ta); }
+
+    function loadLocalData() {
+      try {
+        usersCache = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
+        bookingsCache = JSON.parse(localStorage.getItem(KEYS.bookings) || '[]');
+        panditsCache = JSON.parse(localStorage.getItem(KEYS.pandits) || '[]');
+        const s = JSON.parse(localStorage.getItem(KEYS.services) || 'null');
+        servicesCache = (Array.isArray(s) && s.length) ? s : JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+      } catch (e) { usersCache = []; bookingsCache = []; panditsCache = []; servicesCache = JSON.parse(JSON.stringify(DEFAULT_SERVICES)); }
+    }
+    function saveLocalData() { try { localStorage.setItem(KEYS.users, JSON.stringify(usersCache)); localStorage.setItem(KEYS.bookings, JSON.stringify(bookingsCache)); localStorage.setItem(KEYS.pandits, JSON.stringify(panditsCache)); localStorage.setItem(KEYS.services, JSON.stringify(servicesCache)); } catch (e) {} }
+
+    function isUserAdmin(u) { return !!(u && u.role === 'admin'); }
+    function getLoggedInPandit(u) { return (u && u.role === 'pandit') ? (panditsCache.find(p => p.email && p.email.toLowerCase() === (u.email || '').toLowerCase() && p.status === 'approved') || null) : null; }
+
+    function updateAuthUI() {
+      const syncEl = document.getElementById('sync-status-text'), emailEl = document.getElementById('user-display-email');
+      const adminSw = document.getElementById('dashboard-mode-switcher'), panditSw = document.getElementById('pandit-mode-switcher');
+      if (!currentUser) { syncEl.textContent = 'डेमो मोड (लोकल)'; emailEl.textContent = 'लॉगिन नहीं हुआ'; adminSw.classList.add('hidden'); panditSw.classList.add('hidden'); return; }
+      const admin = isUserAdmin(currentUser), pandit = getLoggedInPandit(currentUser);
+      syncEl.textContent = admin ? 'एडमिन मोड सक्रिय' : (pandit ? 'पंडित पैनल सक्रिय' : 'यजमान सक्रिय');
+      emailEl.textContent = admin ? `${currentUser.email} (एडमिन)` : (pandit ? `${pandit.name} (${currentUser.email})` : `${currentUser.name || 'यजमान'} (${currentUser.phone})`);
+      adminSw.classList.toggle('hidden', !admin); panditSw.classList.toggle('hidden', !pandit);
+      if (pandit) document.getElementById('pandit-panel-name').textContent = pandit.name;
+      if (!admin && !pandit) { currentDashboardMode = 'my'; document.getElementById('panel-my-bookings').classList.remove('hidden'); document.getElementById('panel-admin-mode').classList.add('hidden'); document.getElementById('panel-pandit-mode').classList.add('hidden'); }
+      renderAllBookingViews();
+    }
+
+    function showWelcomeScreen() { document.getElementById('welcome-role-modal').classList.remove('hidden'); }
+    function enterAsYajman() { document.getElementById('welcome-role-modal').classList.add('hidden'); document.getElementById('c-login-phone').value = ''; document.getElementById('c-login-pass').value = ''; document.getElementById('c-login-error').classList.add('hidden'); const m = document.getElementById('customer-auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeCustomerAuthModal() { const m = document.getElementById('customer-auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function switchCustomerAuthTab(t) { document.getElementById('cust-login-view').classList.toggle('hidden', t !== 'login'); document.getElementById('cust-register-view').classList.toggle('hidden', t !== 'register'); }
+    function handleCustomerLogin() {
+      const phone = document.getElementById('c-login-phone').value.trim(), pass = document.getElementById('c-login-pass').value, err = document.getElementById('c-login-error');
+      if (!/^\d{10}$/.test(phone) || !pass) { err.textContent = 'कृपया 10 अंकों का मोबाइल नंबर और पासवर्ड दर्ज करें।'; err.classList.remove('hidden'); return; }
+      const u = usersCache.find(x => x.phone === phone && x.pass === pass && x.role === 'customer');
+      if (!u) { err.textContent = 'मोबाइल नंबर या पासवर्ड गलत है। नया खाता बनाएं।'; err.classList.remove('hidden'); return; }
+      currentUser = u; document.getElementById('customer-name').value = u.name || ''; document.getElementById('customer-phone').value = u.phone || '';
+      closeCustomerAuthModal(); updateAuthUI(); switchTab('book'); showToast('लॉगिन सफल!');
+    }
+    function handleCustomerRegister() {
+      const name = document.getElementById('c-reg-name').value.trim(), phone = document.getElementById('c-reg-phone').value.trim(), pass = document.getElementById('c-reg-pass').value, err = document.getElementById('c-reg-error');
+      if (!name || !/^\d{10}$/.test(phone) || pass.length < 6) { err.textContent = 'कृपया सही नाम, 10 अंकों का मोबाइल नंबर व कम से कम 6 अक्षर का पासवर्ड भरें।'; err.classList.remove('hidden'); return; }
+      if (usersCache.some(x => x.phone === phone && x.role === 'customer')) { err.textContent = 'यह नंबर पहले से पंजीकृत है।'; err.classList.remove('hidden'); return; }
+      const u = { uid: 'C-' + phone, role: 'customer', name, phone, pass }; usersCache.push(u); saveLocalData(); currentUser = u;
+      document.getElementById('customer-name').value = name; document.getElementById('customer-phone').value = phone;
+      closeCustomerAuthModal(); updateAuthUI(); switchTab('book'); showToast('खाता बन गया!');
+    }
+    function enterAsPandit() { document.getElementById('welcome-role-modal').classList.add('hidden'); document.getElementById('p-login-email').value = ''; document.getElementById('p-login-pass').value = ''; const m = document.getElementById('pandit-auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closePanditAuthModal() { const m = document.getElementById('pandit-auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function switchPanditAuthTab(t) { document.getElementById('pandit-login-view').classList.toggle('hidden', t !== 'login'); document.getElementById('pandit-register-view').classList.toggle('hidden', t !== 'register'); }
+    function handlePanditLogin() {
+      const email = document.getElementById('p-login-email').value.trim().toLowerCase(), pass = document.getElementById('p-login-pass').value, err = document.getElementById('p-login-error');
+      const u = usersCache.find(x => x.email === email && x.pass === pass && x.role === 'pandit');
+      if (!u) { err.textContent = 'गलत ईमेल या पासवर्ड।'; err.classList.remove('hidden'); return; }
+      currentUser = u; closePanditAuthModal(); updateAuthUI(); switchTab('admin'); showToast(getLoggedInPandit(u) ? 'पंडित जी लॉगिन!' : 'एडमिन अप्रूवल पेंडिंग है।');
+    }
+    function handlePanditRegister() {
+      const name = document.getElementById('p-reg-name').value.trim(), phone = document.getElementById('p-reg-phone').value.trim(), specialty = document.getElementById('p-reg-specialty').value.trim(), area = document.getElementById('p-reg-area').value.trim(), email = document.getElementById('p-reg-email').value.trim().toLowerCase(), pass = document.getElementById('p-reg-pass').value, err = document.getElementById('p-reg-error');
+      if (!name || !/^\d{10}$/.test(phone) || !specialty || !area || !email || pass.length < 6) { err.textContent = 'सभी जानकारी व कम से कम 6 अक्षर का पासवर्ड भरें।'; err.classList.remove('hidden'); return; }
+      const id = 'P-' + Math.floor(1000 + Math.random() * 9000);
+      panditsCache.push({ id, name, phone, specialty, area, email, status: 'pending' });
+      const u = { uid: id, role: 'pandit', name, phone, email, pass }; usersCache.push(u); saveLocalData(); currentUser = u;
+      closePanditAuthModal(); updateAuthUI(); switchTab('admin'); showToast('रजिस्ट्रेशन सफल! एडमिन अप्रूवल प्रतीक्षारत।');
+    }
+    function openAdminAuthModal() { document.getElementById('welcome-role-modal').classList.add('hidden'); document.getElementById('admin-login-email').value = ''; document.getElementById('admin-login-pass').value = ''; document.getElementById('admin-login-error').classList.add('hidden'); const m = document.getElementById('admin-auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeAdminAuthModal() { const m = document.getElementById('admin-auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function handleAdminLogin() {
+      const email = document.getElementById('admin-login-email').value.trim().toLowerCase(), pass = document.getElementById('admin-login-pass').value, err = document.getElementById('admin-login-error');
+      const saved = localStorage.getItem(KEYS.adminPass);
+      if (ADMIN_EMAILS.includes(email) && (saved ? pass === saved : pass.length >= 6)) {
+        currentUser = { uid: 'ADMIN', role: 'admin', name: 'एडमिन', email };
+        closeAdminAuthModal(); updateAuthUI(); switchTab('admin'); switchDashboardMode('admin'); showToast('एडमिन पैनल सक्रिय!');
+      } else { err.textContent = 'अमान्य एडमिन ईमेल या पासवर्ड।'; err.classList.remove('hidden'); }
+    }
+    function openAccountModal() {
+      if (!currentUser) return showWelcomeScreen();
+      document.getElementById('acc-modal-user').textContent = currentUser.email || `${currentUser.name} (${currentUser.phone})`;
+      document.getElementById('acc-modal-role').textContent = currentUser.role === 'admin' ? 'एडमिन' : (currentUser.role === 'pandit' ? 'पंडित जी' : 'यजमान');
+      document.getElementById('cp-msg').classList.add('hidden');
+      const m = document.getElementById('account-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAccountModal() { const m = document.getElementById('account-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function handleChangePasswordDemo() {
+      const curPass = document.getElementById('cp-current-pass').value, newPass = document.getElementById('cp-new-pass').value, msg = document.getElementById('cp-msg');
+      const showMsg = (t, ok) => { msg.textContent = t; msg.className = `text-xs font-semibold rounded-xl px-3 py-2 ${ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}`; msg.classList.remove('hidden'); };
+      if (!currentUser || !curPass || newPass.length < 6) return showMsg('वर्तमान पासवर्ड और कम से कम 6 अक्षरों का नया पासवर्ड भरें।', false);
+      if (currentUser.role === 'admin') { const saved = localStorage.getItem(KEYS.adminPass); if (saved && curPass !== saved) return showMsg('वर्तमान पासवर्ड गलत है।', false); localStorage.setItem(KEYS.adminPass, newPass); }
+      else { const u = usersCache.find(x => x.uid === currentUser.uid); if (!u || u.pass !== curPass) return showMsg('वर्तमान पासवर्ड गलत है।', false); u.pass = newPass; currentUser.pass = newPass; saveLocalData(); }
+      document.getElementById('cp-current-pass').value = ''; document.getElementById('cp-new-pass').value = '';
+      showMsg('पासवर्ड सफलतापूर्वक बदल गया!', true); showToast('पासवर्ड अपडेट हो गया!');
+    }
+    function logoutCurrentUser() { currentUser = null; updateAuthUI(); showWelcomeScreen(); showToast('लॉगआउट हो गया'); }
+
+    function switchTab(tab) {
+      ['book', 'panchang', 'bhakti', 'samagri', 'admin'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab ? 'flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all bg-white text-saffron shadow-sm' : 'flex items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all text-orange-50 hover:bg-white/10';
+      });
+      if (tab === 'admin') renderAllBookingViews();
+      if (tab === 'panchang') renderPanchang();
+      if (tab === 'bhakti') renderBhaktiContent();
+    }
+    function populateServiceDropdowns() {
+      document.getElementById('pooja-select').innerHTML = servicesCache.map(s => `<option value="${s.id}">${escapeHTML(s.name)} — ${formatINR(s.price)}</option>`).join('');
+      document.getElementById('samagri-pooja-select').innerHTML = servicesCache.filter(s => s.category !== 'consultation').map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+    }
+    function setCategoryFilter(cat) { currentCategory = cat; document.querySelectorAll('.cat-chip').forEach(b => { b.className = b.dataset.cat === cat ? 'cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-saffron text-white border-saffron shadow-sm' : 'cat-chip shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light'; }); renderServicesGrid(); }
+    function renderServicesGrid() {
+      const list = currentCategory === 'all' ? servicesCache : servicesCache.filter(s => s.category === currentCategory);
+      document.getElementById('services-grid').innerHTML = list.map(s => `<article class="bg-white rounded-2xl border border-gold/35 p-4 shadow-sm flex flex-col justify-between gap-3"><div><div class="flex items-start justify-between gap-2"><h3 class="text-sm sm:text-base font-extrabold leading-snug">${escapeHTML(s.name)}</h3><span class="shrink-0 text-sm font-extrabold text-saffron-dark bg-saffron-light px-2 py-0.5 rounded-lg">${formatINR(s.price)}</span></div><p class="text-[11px] text-stone-600 mt-1">${escapeHTML(s.desc)}</p></div><div class="flex items-center justify-between gap-2 pt-2 border-t border-gold/20"><span class="text-[11px] text-stone-500">⏱ ${escapeHTML(s.duration)}</span><div class="flex gap-1.5">${s.category !== 'consultation' ? `<button type="button" onclick="openSamagriFor('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-saffron-dark border border-gold/40 text-xs font-bold">सामग्री</button>` : ''}<button type="button" onclick="selectService('${s.id}')" class="px-3.5 py-1.5 rounded-xl bg-saffron text-white text-xs font-bold">चुनें</button></div></div></article>`).join('');
+    }
+    function selectService(id) { document.getElementById('pooja-select').value = id; updatePriceSummary(); document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth' }); }
+    function openSamagriFor(id) { document.getElementById('samagri-pooja-select').value = id; switchTab('samagri'); renderSamagriChecklist(); }
+    function updatePriceSummary() {
+      const id = document.getElementById('pooja-select').value, s = servicesCache.find(x => x.id === id) || servicesCache[0], isConsult = s.category === 'consultation';
+      document.getElementById('samagri-options-wrapper').classList.toggle('hidden', isConsult);
+      document.getElementById('consultation-samagri-note').classList.toggle('hidden', !isConsult);
+      document.getElementById('written-nivaran-wrapper').classList.toggle('hidden', !isConsult);
+      document.getElementById('consult-extra-fields').classList.toggle('hidden', !(id === 'janam-kundli' || id === 'nakshatra-muhurat' || id === 'kundli-milan' || id === 'vivah-muhurat'));
+      document.getElementById('fields-single-birth').classList.toggle('hidden', !(id === 'janam-kundli' || id === 'nakshatra-muhurat'));
+      document.getElementById('fields-kundli-milan').classList.toggle('hidden', id !== 'kundli-milan');
+      document.getElementById('fields-vivah-muhurat').classList.toggle('hidden', id !== 'vivah-muhurat');
+      const samagriOpt = isConsult ? 'self' : (document.querySelector('input[name="samagri"]:checked')?.value || 'self');
+      const extra = isConsult ? (document.getElementById('written-nivaran-chk').checked ? NIVARAN_EXTRA_CHARGE : 0) : (samagriOpt === 'pandit' ? SAMAGRI_EXTRA_CHARGE : 0);
+      const total = s.price + extra, payMode = document.querySelector('input[name="paymentMode"]:checked')?.value || 'token';
+      const payable = payMode === 'token' ? Math.min(TOKEN_AMOUNT, total) : (payMode === 'full' ? total : 0);
+      document.getElementById('summary-pooja-name').textContent = s.name; document.getElementById('summary-base-price').textContent = formatINR(s.price);
+      document.getElementById('summary-extra-label').textContent = isConsult ? 'लिखित निवारण / उपाय शुल्क' : 'पूजा सामग्री शुल्क';
+      document.getElementById('summary-samagri-price').textContent = extra > 0 ? `+${formatINR(extra)}` : '₹0';
+      document.getElementById('summary-total-price').textContent = formatINR(total); document.getElementById('summary-payable-now').textContent = formatINR(payable);
+      document.getElementById('form-submit-label').textContent = payMode === 'cash' ? 'बुकिंग कन्फर्म करें (पूजा के बाद भुगतान)' : `आगे बढ़ें व पेमेंट करें (${formatINR(payable)})`;
+    }
+    function viewSamagriForCurrent() { openSamagriFor(document.getElementById('pooja-select').value); }
+    function renderSamagriChecklist() { const id = document.getElementById('samagri-pooja-select').value, items = SAMAGRI_LISTS[id] || SAMAGRI_LISTS.default; document.getElementById('samagri-checklist-items').innerHTML = items.map(i => `<label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream border border-gold/30 cursor-pointer text-xs font-semibold"><input type="checkbox" class="samagri-item-chk w-4 h-4 accent-saffron" data-item="${escapeHTML(i)}" onchange="updateSamagriProgress()" /><span>${escapeHTML(i)}</span></label>`).join(''); updateSamagriProgress(); }
+    function updateSamagriProgress() { const c = document.querySelectorAll('.samagri-item-chk'); document.getElementById('samagri-progress-text').textContent = `${Array.from(c).filter(x => x.checked).length} / ${c.length} घर में उपलब्ध`; }
+    function copyRemainingSamagri() { const r = Array.from(document.querySelectorAll('.samagri-item-chk')).filter(c => !c.checked).map((c, i) => `${i + 1}. ${c.dataset.item}`); copyTextToClipboard(r.length ? `🙏 पूजा सामग्री लिस्ट:\n\n${r.join('\n')}` : 'सारी सामग्री उपलब्ध है!', 'लिस्ट कॉपी हो गई!'); }
+    function orderSamagriWithPandit() { const id = document.getElementById('samagri-pooja-select').value; switchTab('book'); selectService(id); document.querySelector('input[name="samagri"][value="pandit"]').checked = true; updatePriceSummary(); }
+
+    function setBhaktiCategory(cat) { currentBhaktiCat = cat; document.querySelectorAll('.bhakti-chip').forEach(b => { b.className = b.dataset.bhakti === cat ? 'bhakti-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition bg-saffron text-white border-saffron shadow-sm' : 'bhakti-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-charcoal border-gold/40 hover:bg-saffron-light'; }); renderBhaktiContent(); }
+    function renderBhaktiContent() { document.getElementById('bhakti-content-list').innerHTML = (BHAKTI_DATA[currentBhaktiCat] || []).map(item => `<article class="bg-white rounded-2xl border border-gold/35 p-4 shadow-sm space-y-2.5"><div class="flex items-start justify-between gap-2"><h3 class="text-base font-extrabold text-saffron-dark">${escapeHTML(item.title)}</h3><button type="button" onclick="copyBhaktiItem('${currentBhaktiCat}','${item.id}')" class="shrink-0 px-3 py-1 rounded-xl bg-saffron-light text-saffron-dark border border-saffron/25 text-xs font-bold">कॉपी करें</button></div><div class="bg-cream rounded-xl p-3.5 border border-gold/25 text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHTML(item.text)}</div></article>`).join(''); }
+    function copyBhaktiItem(cat, id) { const item = (BHAKTI_DATA[cat] || []).find(x => x.id === id); if (item) copyTextToClipboard(`🙏 ${item.title}\n\n${item.text}`, 'कॉपी हो गया!'); }
+
+    const CITY_COORDS = { jodhpur: { name: 'जोधपुर / बालेसर सत्ता (राजस्थान)', lat: 26.2389, lon: 73.0243 }, jaipur: { name: 'जयपुर', lat: 26.9124, lon: 75.7873 }, udaipur: { name: 'उदयपुर', lat: 24.5854, lon: 73.7125 }, bikaner: { name: 'बीकानेर', lat: 28.0229, lon: 73.3119 }, ajmer: { name: 'अजमेर', lat: 26.4499, lon: 74.6399 }, kota: { name: 'कोटा', lat: 25.2138, lon: 75.8648 }, jaisalmer: { name: 'जैसलमेर', lat: 26.9157, lon: 70.9083 }, delhi: { name: 'नई दिल्ली', lat: 28.6139, lon: 77.2090 }, mumbai: { name: 'मुंबई', lat: 19.0760, lon: 72.8777 }, ahmedabad: { name: 'अहमदाबाद', lat: 23.0225, lon: 72.5714 }, varanasi: { name: 'वाराणसी', lat: 25.3176, lon: 82.9739 }, ujjain: { name: 'उज्जैन', lat: 23.1765, lon: 75.7885 }, gps: { name: 'लाइव GPS लोकेशन', lat: 26.2389, lon: 73.0243 } };
+    function detectUserGPSLocation() { if (!navigator.geolocation) return showToast('GPS उपलब्ध नहीं है'); navigator.geolocation.getCurrentPosition(p => { document.getElementById('panchang-city-select').value = 'gps'; CITY_COORDS.gps.lat = p.coords.latitude; CITY_COORDS.gps.lon = p.coords.longitude; CITY_COORDS.gps.name = `GPS (${p.coords.latitude.toFixed(2)}°N, ${p.coords.longitude.toFixed(2)}°E)`; renderPanchang(); showToast('GPS लोकेशन सेट हो गई!'); }, () => showToast('लोकेशन अनुमति नहीं मिली')); }
+    function calcSunTimesIST(d, lat, lon) { const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000), rad = Math.PI / 180, decl = 23.45 * Math.sin(rad * (360 / 365) * (doy - 81)), B = rad * (360 / 365) * (doy - 81), eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), cosH = (Math.cos(rad * 90.833) - Math.sin(rad * lat) * Math.sin(rad * decl)) / (Math.cos(rad * lat) * Math.cos(rad * decl)), H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad, noon = 12 + (5.5 * 15 - lon) / 15 - eot / 60; return { sunrise: noon - H / 15, sunset: noon + H / 15, noon }; }
+    function fmtTime(h) { const tm = Math.round(((h % 24) + 24) % 24 * 60), h24 = Math.floor(tm / 60) % 24, m = tm % 60; return `${String(h24 % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`; }
+    function getApproxTithiAndNakshatra(d) {
+      const jd = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 1, 0, 0) / 86400000) + 2440587.5, days = jd - 2451545.0, rad = Math.PI / 180;
+      const Ls = (280.460 + 0.9856474 * days) % 360, Ms = ((357.528 + 0.9856003 * days) % 360) * rad, sunLong = Ls + 1.915 * Math.sin(Ms) + 0.020 * Math.sin(2 * Ms);
+      const Lm = (218.316 + 13.176396 * days) % 360, Mm = ((134.963 + 13.064993 * days) % 360) * rad, moonLong = Lm + 6.289 * Math.sin(Mm) - 1.274 * Math.sin(Mm - 2 * ((Lm - Ls) * rad)) + 0.658 * Math.sin(2 * ((Lm - Ls) * rad));
+      const tNum = Math.floor((((moonLong - sunLong) % 360 + 360) % 360) / 12) + 1;
+      const tNames = ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा'];
+      const naks = ['अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा', 'पुनर्वसु', 'पुष्य', 'आश्लेषा', 'मघा', 'पूर्वाफाल्गुनी', 'उत्तराफाल्गुनी', 'हस्त', 'चित्रा', 'स्वाती', 'विशाखा', 'अनुराधा', 'ज्येष्ठा', 'मूल', 'पूर्वाषाढ़ा', 'उत्तराषाढ़ा', 'श्रवण', 'धनिष्ठा', 'शतभिषा', 'पूर्वाभाद्रपद', 'उत्तराभाद्रपद', 'रेवती'];
+      return { paksha: tNum <= 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष', tithi: tNum === 30 ? 'अमावस्या' : tNames[(tNum - 1) % 15], nakshatra: naks[Math.floor((((moonLong - 24.15) % 360 + 360) % 360) / (360 / 27)) % 27] };
+    }
+    function renderPanchang() {
+      const iso = document.getElementById('panchang-date-input').value || getTodayISO(), p = iso.split('-');
+      const drikLink = document.getElementById('drik-panchang-link');
+      if (drikLink && p.length === 3) drikLink.href = `https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1268865&date=${encodeURIComponent(`${p[2]}/${p[1]}/${p[0]}`)}`;
+      const city = CITY_COORDS[document.getElementById('panchang-city-select').value] || CITY_COORDS.jodhpur, d = new Date(iso + 'T12:00:00'), dow = d.getDay();
+      const varas = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'], sun = calcSunTimesIST(d, city.lat, city.lon);
+      const dp = (sun.sunset - sun.sunrise) / 8, np = (24 - (sun.sunset - sun.sunrise)) / 8, rahuIdx = [7, 1, 6, 4, 5, 3, 2][dow], tn = getApproxTithiAndNakshatra(d);
+      document.getElementById('panchang-display-date').textContent = `${formatDisplayDate(iso)} (${varas[dow]})`;
+      document.getElementById('panchang-location-subtitle').textContent = `${city.name} (${city.lat.toFixed(2)}° N, ${city.lon.toFixed(2)}° E • IST)`;
+      document.getElementById('panchang-city-badge').textContent = `सटीक ${city.name.split(' ')[0]} समय`;
+      document.getElementById('panchang-vara').textContent = varas[dow]; document.getElementById('panchang-tithi').textContent = `${tn.paksha}, ${tn.tithi}`; document.getElementById('panchang-nakshatra').textContent = tn.nakshatra;
+      document.getElementById('panchang-abhijit').textContent = `${fmtTime(sun.noon - 0.4)} - ${fmtTime(sun.noon + 0.4)}`; document.getElementById('panchang-rahu').textContent = `${fmtTime(sun.sunrise + rahuIdx * dp)} - ${fmtTime(sun.sunrise + (rahuIdx + 1) * dp)}`; document.getElementById('panchang-sun').textContent = `${fmtTime(sun.sunrise)} / ${fmtTime(sun.sunset)}`;
+      const meta = { 'उद्वेग': 'bg-amber-50 border-amber-200 text-amber-900', 'चर': 'bg-blue-50 border-blue-200 text-blue-900', 'लाभ': 'bg-emerald-50 border-emerald-200 text-emerald-900', 'अमृत': 'bg-emerald-100 border-emerald-300 text-emerald-950', 'काल': 'bg-red-50 border-red-200 text-red-900', 'शुभ': 'bg-emerald-50 border-emerald-200 text-emerald-900', 'रोग': 'bg-red-50 border-red-200 text-red-900' };
+      const dayOrders = [['उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग'], ['अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत'], ['रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग'], ['लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ'], ['शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ'], ['चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर'], ['काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल']];
+      const nightOrders = [['शुभ', 'अमृत', 'चर', 'रोग', 'काल', 'लाभ', 'उद्वेग', 'शुभ'], ['चर', 'रोग', 'काल', 'लाभ', 'उद्वेग', 'शुभ', 'अमृत', 'चर'], ['काल', 'लाभ', 'उद्वेग', 'शुभ', 'अमृत', 'चर', 'रोग', 'काल'], ['उद्वेग', 'शुभ', 'अमृत', 'चर', 'रोग', 'काल', 'लाभ', 'उद्वेग'], ['अमृत', 'चर', 'रोग', 'काल', 'लाभ', 'उद्वेग', 'शुभ', 'अमृत'], ['रोग', 'काल', 'लाभ', 'उद्वेग', 'शुभ', 'अमृत', 'चर', 'रोग'], ['लाभ', 'उद्वेग', 'शुभ', 'अमृत', 'चर', 'रोग', 'काल', 'लाभ']];
+      document.getElementById('choghadiya-day-grid').innerHTML = dayOrders[dow].map((n, i) => `<div class="p-2.5 rounded-xl border ${meta[n]} flex justify-between text-xs"><strong>${n}</strong><span>${fmtTime(sun.sunrise + i * dp)} - ${fmtTime(sun.sunrise + (i + 1) * dp)}</span></div>`).join('');
+      document.getElementById('choghadiya-night-grid').innerHTML = nightOrders[dow].map((n, i) => `<div class="p-2.5 rounded-xl border ${meta[n]} flex justify-between text-xs"><strong>${n}</strong><span>${fmtTime(sun.sunset + i * np)} - ${fmtTime(sun.sunset + (i + 1) * np)}</span></div>`).join('');
+    }
+
+    function switchDashboardMode(m) { currentDashboardMode = m; document.getElementById('panel-my-bookings').classList.toggle('hidden', m !== 'my'); document.getElementById('panel-admin-mode').classList.toggle('hidden', m !== 'admin'); document.getElementById('panel-pandit-mode').classList.toggle('hidden', m !== 'pandit'); renderAllBookingViews(); }
+    function switchAdminSubTab(s) { document.getElementById('admin-bookings-panel').classList.toggle('hidden', s !== 'bookings'); document.getElementById('admin-pandits-panel').classList.toggle('hidden', s !== 'pandits'); document.getElementById('admin-services-panel').classList.toggle('hidden', s !== 'services'); if (s === 'services') renderAdminServicesList(); }
+    function renderAdminServicesList() { document.getElementById('admin-services-list').innerHTML = servicesCache.map(s => `<div class="bg-white rounded-2xl border border-gold/35 p-3.5 shadow-sm flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-sm font-extrabold truncate">${escapeHTML(s.name)}</div><div class="text-xs text-saffron-dark font-bold">${formatINR(s.price)} • ${escapeHTML(s.duration || '')}</div></div><button type="button" onclick="editService('${escapeHTML(s.id)}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">एडिट</button></div>`).join(''); }
+    function editService(id) { const s = servicesCache.find(x => x.id === id); if (!s) return; document.getElementById('srv-edit-id').value = s.id; document.getElementById('srv-name').value = s.name; document.getElementById('srv-category').value = s.category; document.getElementById('srv-price').value = s.price; document.getElementById('srv-duration').value = s.duration || ''; document.getElementById('srv-desc').value = s.desc || ''; document.getElementById('admin-service-form').scrollIntoView({ behavior: 'smooth' }); }
+    function resetServiceForm() { document.getElementById('admin-service-form').reset(); document.getElementById('srv-edit-id').value = ''; }
+
+    function renderBookingCard(b, role) {
+      const isAdmin = role === 'admin', isPandit = role === 'pandit', canManage = isAdmin || isPandit, isConfirmed = b.status === 'कन्फर्म';
+      const opts = panditsCache.map(p => `<option value="${escapeHTML(p.id)}" ${b.assignedPanditId === p.id ? 'selected' : ''}>${escapeHTML(p.name)} (${escapeHTML(p.phone)})</option>`).join('');
+      return `<article class="bg-white rounded-2xl border border-gold/35 p-4 shadow-sm space-y-3"><div class="flex items-start justify-between gap-2"><div><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-saffron-dark bg-saffron-light px-2 py-0.5 rounded-md">${escapeHTML(b.id)}</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${isConfirmed ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-200'}">${escapeHTML(b.status)}</span>${b.assignedPanditName ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">नियुक्त: ${escapeHTML(b.assignedPanditName)}</span>` : ''}</div><h4 class="text-base font-extrabold mt-1.5">${escapeHTML(b.poojaName)}</h4></div><div class="text-base font-extrabold text-saffron-dark shrink-0">${formatINR(b.totalPrice)}</div></div><div class="grid grid-cols-2 gap-2 text-xs bg-cream rounded-xl p-3 border border-gold/20"><div>तारीख: <strong>${formatDisplayDate(b.date)}</strong></div><div>समय: <strong>${escapeHTML(b.timeSlot)}</strong></div><div class="col-span-2">ग्राहक: <strong>${escapeHTML(b.customerName)} (${escapeHTML(b.customerPhone)})</strong></div><div class="col-span-2">पता: ${escapeHTML(b.address)}</div><div class="col-span-2">सामग्री: ${escapeHTML(b.samagriLabel)}</div>${b.consultDetails ? `<div class="col-span-2 bg-amber-50 border border-gold/40 rounded-lg p-2 text-[11px] whitespace-pre-line">${escapeHTML(b.consultDetails)}</div>` : ''}</div>${!canManage && b.muhuratReport ? `<div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-xs space-y-1"><strong class="text-emerald-900">📜 पंडित जी की रिपोर्ट:</strong><p class="whitespace-pre-line">${escapeHTML(b.muhuratReport)}</p></div>` : ''}${canManage ? `<div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-200 space-y-2"><textarea id="muhurat-input-${b.id}" rows="2" placeholder="लिखित निवारण / उपाय लिखें..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs">${escapeHTML(b.muhuratReport || '')}</textarea><button type="button" onclick="saveMuhuratReport('${b.id}')" class="w-full py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">रिपोर्ट सेव करें</button></div>` : ''}${isAdmin ? `<div class="bg-amber-50/70 rounded-xl p-3 border border-gold/35 space-y-2"><select onchange="assignPandit('${b.id}', this.value)" class="w-full px-3 py-2 rounded-xl border border-gold/50 bg-white text-xs font-semibold"><option value="">-- पंडित जी चुनें --</option>${opts}</select>${b.assignedPanditName ? `<button type="button" onclick="sendBookingToPanditPanel('${b.id}')" class="w-full py-2 rounded-xl ${b.sentToPandit ? 'bg-emerald-700' : 'bg-blue-700'} text-white text-xs font-bold">${b.sentToPandit ? 'पुनः पंडित पैनल में भेजें' : '📤 पंडित पैनल में भेजें'}</button>` : ''}</div>` : ''}<div class="flex flex-wrap gap-2"><button type="button" onclick="copyBookingMsg('${b.id}')" class="flex-1 py-2 px-3 rounded-xl bg-saffron-light text-saffron-dark border border-saffron/25 text-xs font-bold">WhatsApp कॉपी</button>${canManage ? `<button type="button" onclick="toggleBookingStatus('${b.id}')" class="py-2 px-3 rounded-xl ${isConfirmed ? 'bg-amber-500' : 'bg-emerald-600'} text-white text-xs font-bold">${isConfirmed ? 'पेंडिंग करें' : 'कन्फर्म करें'}</button>` : ''}${isAdmin ? `<button type="button" onclick="deleteBooking('${b.id}')" class="py-2 px-3 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">हटाएं</button>` : ''}</div></article>`;
+    }
+
+    function renderAllBookingViews() {
+      const uid = currentUser ? currentUser.uid : '', admin = isUserAdmin(currentUser), pandit = getLoggedInPandit(currentUser);
+      const myB = bookingsCache.filter(b => b.userId === uid), pB = pandit ? bookingsCache.filter(b => b.assignedPanditId === pandit.id && b.sentToPandit) : [];
+      document.getElementById('booking-count-badge').textContent = admin ? bookingsCache.length : (pandit ? pB.length : myB.length);
+      document.getElementById('admin-all-badge').textContent = bookingsCache.length; document.getElementById('pandit-assigned-badge').textContent = pB.length;
+      document.getElementById('stat-total').textContent = bookingsCache.length; document.getElementById('stat-pending').textContent = bookingsCache.filter(b => b.status !== 'कन्फर्म').length; document.getElementById('stat-confirmed').textContent = bookingsCache.filter(b => b.status === 'कन्फर्म').length;
+      document.getElementById('my-bookings-list').innerHTML = myB.length ? myB.map(b => renderBookingCard(b, 'customer')).join('') : '<div class="bg-white rounded-2xl border border-dashed border-gold/60 p-6 text-center text-xs text-stone-500 font-semibold">अभी आपकी कोई बुकिंग नहीं है।</div>';
+      document.getElementById('pandit-bookings-list').innerHTML = pB.length ? pB.map(b => renderBookingCard(b, 'pandit')).join('') : '<div class="bg-white rounded-2xl border border-dashed border-emerald-300 p-6 text-center text-xs text-stone-500 font-semibold">अभी आपको कोई बुकिंग सौंपी नहीं गई है।</div>';
+      document.getElementById('admin-bookings-list').innerHTML = bookingsCache.length ? bookingsCache.map(b => renderBookingCard(b, 'admin')).join('') : '<div class="bg-white rounded-2xl border border-dashed border-gold/60 p-6 text-center text-xs text-stone-500 font-semibold">अभी कोई बुकिंग नहीं आई है।</div>';
+      renderPandits();
+    }
+    function renderPandits() {
+      const pending = panditsCache.filter(p => p.status === 'pending').length;
+      document.getElementById('pandit-count-badge').textContent = pending ? `${panditsCache.length} (${pending} नए)` : panditsCache.length;
+      document.getElementById('pandits-list').innerHTML = panditsCache.length ? panditsCache.map(p => `<article class="bg-white rounded-2xl border ${p.status === 'pending' ? 'border-amber-400 bg-amber-50/40' : 'border-gold/35'} p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="space-y-1"><h4 class="text-base font-extrabold">${escapeHTML(p.name)} ${p.status === 'pending' ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">अप्रूवल पेंडिंग</span>' : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">सक्रिय</span>'}</h4><div class="text-xs text-stone-600">📞 ${escapeHTML(p.phone)} • 📍 ${escapeHTML(p.area)}</div><div class="text-[11px] font-bold text-saffron-dark">${escapeHTML(p.specialty)}</div></div><div class="flex gap-2 shrink-0">${p.status === 'pending' ? `<button type="button" onclick="approvePandit('${p.id}')" class="py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold">✓ अप्रूव</button>` : ''}<button type="button" onclick="deletePandit('${p.id}')" class="py-2 px-3 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">हटाएं</button></div></article>`).join('') : '<div class="bg-white rounded-2xl border border-dashed border-gold/60 p-6 text-center text-xs text-stone-500">अभी कोई पंडित जी नहीं जुड़े हैं।</div>';
+    }
+    function seedDefaultPandits() {
+      [{ id: 'P-101', name: 'पं. सीताराम जी जोशी', phone: '9166031751', specialty: 'वास्तु, विवाह व ज्योतिष', area: 'बालेसर सत्ता, जोधपुर', email: 'sitaram@demo.app', status: 'approved' }, { id: 'P-102', name: 'पं. महेश कुमार शास्त्री', phone: '9829012345', specialty: 'कथा, रुद्राभिषेक व हवन', area: 'जोधपुर', email: 'mahesh@demo.app', status: 'approved' }].forEach(d => { if (!panditsCache.some(x => x.id === d.id)) panditsCache.push(d); });
+      saveLocalData(); renderAllBookingViews(); showToast('2 डिफ़ॉल्ट पंडित जुड़ गए!');
+    }
+    function saveMuhuratReport(id) { const b = bookingsCache.find(x => x.id === id); if (b) { b.muhuratReport = document.getElementById(`muhurat-input-${id}`).value.trim(); saveLocalData(); renderAllBookingViews(); showToast('रिपोर्ट सेव हो गई!'); } }
+    function assignPandit(id, pId) { const b = bookingsCache.find(x => x.id === id), p = panditsCache.find(x => x.id === pId); if (b) { b.assignedPanditId = p ? p.id : ''; b.assignedPanditName = p ? p.name : ''; b.assignedPanditPhone = p ? p.phone : ''; b.sentToPandit = false; saveLocalData(); renderAllBookingViews(); } }
+    function sendBookingToPanditPanel(id) { const b = bookingsCache.find(x => x.id === id); if (b) { b.sentToPandit = true; saveLocalData(); renderAllBookingViews(); showToast('पंडित पैनल में भेज दी गई!'); } }
+    function toggleBookingStatus(id) { const b = bookingsCache.find(x => x.id === id); if (b) { b.status = b.status === 'कन्फर्म' ? 'पेंडिंग' : 'कन्फर्म'; saveLocalData(); renderAllBookingViews(); } }
+    function deleteBooking(id) { bookingsCache = bookingsCache.filter(x => x.id !== id); saveLocalData(); renderAllBookingViews(); showToast('बुकिंग हटा दी गई'); }
+    function approvePandit(id) { const p = panditsCache.find(x => x.id === id); if (p) { p.status = 'approved'; saveLocalData(); renderAllBookingViews(); showToast('अप्रूव हो गया!'); } }
+    function deletePandit(id) { panditsCache = panditsCache.filter(x => x.id !== id); saveLocalData(); renderAllBookingViews(); }
+    function copyBookingMsg(id) { const b = bookingsCache.find(x => x.id === id); if (b) copyTextToClipboard(`🙏 श्री सीताराम ज्योतिष परामर्श केंद्र\nआईडी: ${b.id}\nसेवा: ${b.poojaName}\nतारीख: ${formatDisplayDate(b.date)} (${b.timeSlot})\nकुल दक्षिणा: ${formatINR(b.totalPrice)}`, 'कॉपी हो गया!'); }
+
+    function openPaymentGateway(booking, amount) { pendingOnlineBooking = { booking, amount }; document.getElementById('pg-amount').textContent = formatINR(amount); document.getElementById('pg-utr-input').value = ''; document.getElementById('pg-error-box').classList.add('hidden'); document.getElementById('pg-upi-intent-link').href = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${encodeURIComponent(amount)}&cu=INR`; const m = document.getElementById('payment-gateway-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function copyMerchantUpi() { copyTextToClipboard(MERCHANT_UPI_ID, 'UPI ID कॉपी हो गया!'); }
+    function closePaymentGateway() { const m = document.getElementById('payment-gateway-modal'); m.classList.add('hidden'); m.classList.remove('flex'); pendingOnlineBooking = null; }
+    function processDemoPayment() { const utr = document.getElementById('pg-utr-input').value.trim(); if (!utr || utr.length < 6) { const e = document.getElementById('pg-error-box'); e.textContent = 'कृपया सही UTR दर्ज करें।'; e.classList.remove('hidden'); return; } const { booking, amount } = pendingOnlineBooking; booking.paymentId = 'UTR: ' + utr; booking.amountPaid = amount; booking.remainingAmount = Math.max(0, booking.totalPrice - amount); closePaymentGateway(); finalizeBooking(booking); }
+    function finalizeBooking(booking) { booking.userId = currentUser ? currentUser.uid : 'guest'; bookingsCache.unshift(booking); saveLocalData(); renderAllBookingViews(); latestConfirmedBooking = booking; document.getElementById('modal-booking-details').innerHTML = `<div class="flex justify-between"><span>आईडी:</span><strong>${booking.id}</strong></div><div class="flex justify-between"><span>सेवा:</span><strong>${escapeHTML(booking.poojaName)}</strong></div><div class="flex justify-between"><span>कुल दक्षिणा:</span><strong>${formatINR(booking.totalPrice)}</strong></div>`; const m = document.getElementById('confirmation-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeModal() { const m = document.getElementById('confirmation-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function closeModalAndViewAdmin() { closeModal(); switchTab('admin'); switchDashboardMode('my'); }
+
+    window.onload = function () {
+      loadLocalData(); populateServiceDropdowns(); renderServicesGrid();
+      document.getElementById('booking-date').value = getTodayISO(); document.getElementById('panchang-date-input').value = getTodayISO();
+      document.getElementById('pooja-select').addEventListener('change', updatePriceSummary);
+      document.querySelectorAll('input[name="samagri"]').forEach(el => el.addEventListener('change', updatePriceSummary));
+      document.querySelectorAll('input[name="paymentMode"]').forEach(el => el.addEventListener('change', updatePriceSummary));
+      document.getElementById('written-nivaran-chk').addEventListener('change', updatePriceSummary);
+      document.getElementById('pooja-booking-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!currentUser) { showWelcomeScreen(); return showToast('कृपया पहले लॉगिन करें'); }
+        const poojaId = document.getElementById('pooja-select').value, s = servicesCache.find(x => x.id === poojaId) || servicesCache[0], isConsult = s.category === 'consultation';
+        const samagriOpt = isConsult ? 'self' : (document.querySelector('input[name="samagri"]:checked')?.value || 'self');
+        const extra = isConsult ? (document.getElementById('written-nivaran-chk').checked ? NIVARAN_EXTRA_CHARGE : 0) : (samagriOpt === 'pandit' ? SAMAGRI_EXTRA_CHARGE : 0), total = s.price + extra;
+        const payMode = document.querySelector('input[name="paymentMode"]:checked')?.value || 'token';
+        const b = { id: generateBookingId(), poojaId: s.id, poojaName: s.name, samagriLabel: isConsult ? 'ज्योतिष परामर्श' : (samagriOpt === 'pandit' ? 'पंडित जी सामग्री (+₹501)' : 'खुद लाएंगे (₹0)'), totalPrice: total, amountPaid: 0, remainingAmount: total, date: document.getElementById('booking-date').value, timeSlot: document.getElementById('booking-time').value, customerName: document.getElementById('customer-name').value.trim(), customerPhone: document.getElementById('customer-phone').value.trim(), address: document.getElementById('customer-address').value.trim(), status: 'पेंडिंग', muhuratReport: '', sentToPandit: false };
+        if (!b.customerName || !/^\d{10}$/.test(b.customerPhone) || !b.address) return showToast('कृपया नाम, 10 अंकों का मोबाइल नंबर और पता भरें');
+        if (payMode === 'token') openPaymentGateway(b, Math.min(TOKEN_AMOUNT, total)); else if (payMode === 'full') openPaymentGateway(b, total); else finalizeBooking(b);
+      });
+      document.getElementById('add-pandit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('pandit-name').value.trim(), phone = document.getElementById('pandit-phone').value.trim(), specialty = document.getElementById('pandit-specialty').value.trim(), area = document.getElementById('pandit-area').value.trim(), email = document.getElementById('pandit-email').value.trim().toLowerCase();
+        if (!name || !/^\d{10}$/.test(phone) || !specialty || !area) return showToast('कृपया सभी जानकारी भरें');
+        panditsCache.push({ id: 'P-' + Math.floor(100 + Math.random() * 900), name, phone, specialty, area, email, status: 'approved' });
+        saveLocalData(); renderAllBookingViews(); document.getElementById('add-pandit-form').reset(); showToast('पंडित जी जुड़ गए!');
+      });
+      document.getElementById('admin-service-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('srv-edit-id').value.trim(), id = editId || ('srv-' + Date.now());
+        const srv = { id, name: document.getElementById('srv-name').value.trim(), category: document.getElementById('srv-category').value, price: Number(document.getElementById('srv-price').value), duration: document.getElementById('srv-duration').value.trim() || '1-2 घंटे', desc: document.getElementById('srv-desc').value.trim() || 'संपूर्ण वैदिक पूजन सेवा।' };
+        if (!srv.name || !srv.price) return showToast('नाम और रेट भरें!');
+        const idx = servicesCache.findIndex(x => x.id === id); if (idx !== -1) servicesCache[idx] = srv; else servicesCache.push(srv);
+        saveLocalData(); populateServiceDropdowns(); renderServicesGrid(); renderAdminServicesList(); resetServiceForm(); showToast('सेवा व रेट सेव हो गया!');
+      });
+      document.getElementById('modal-copy-btn').addEventListener('click', () => { if (latestConfirmedBooking) copyBookingMsg(latestConfirmedBooking.id); });
+      updatePriceSummary(); renderSamagriChecklist(); renderPanchang(); renderBhaktiContent(); updateAuthUI();
+    };
+  </script>
+</body>
+</html>
